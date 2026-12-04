@@ -1,6 +1,11 @@
 {
- "maj": "2026-11-27",
+ "maj": "2026-12-04",
  "semaines": [
+  {
+   "publication": "2026-12-04",
+   "debut": "2026-11-27",
+   "fin": "2026-12-03"
+  },
   {
    "publication": "2026-11-27",
    "debut": "2026-11-20",
@@ -23,6 +28,21 @@
   }
  ],
  "sorties": [
+  {
+   "nom": "Amazon Ergo",
+   "fournisseur": "Amazon",
+   "date": "2026-12-01",
+   "modalites": "TC",
+   "lien": "https://www.aboutamazon.com/amazon-ergo",
+   "reperes": [
+    {
+     "source": "TechCrunch",
+     "lien": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+    }
+   ],
+   "publication": "2026-12-04",
+   "statut": "attente"
+  },
   {
    "nom": "Gemini 4 Neon",
    "fournisseur": "Google DeepMind",

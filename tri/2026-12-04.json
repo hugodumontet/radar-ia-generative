@@ -1,0 +1,67 @@
+{
+ "publication": "2026-12-04",
+ "debut": "2026-11-27",
+ "fin": "2026-12-03",
+ "retenus": [
+  "Amazon Ergo"
+ ],
+ "ecartes": [
+  {
+   "titre": "GPT-6.2 Cyber",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "aucune annonce officielle OpenAI trouvée (seul GPT-6 Cyber existe, déjà retenu le 06/11)"
+  },
+  {
+   "titre": "Gemini 4 Live / Gemini 4 Live Translate",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "aucune annonce officielle Google trouvée"
+  },
+  {
+   "titre": "MiniMax M4",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "aucune annonce officielle MiniMax trouvée"
+  },
+  {
+   "titre": "GLM-5.4",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "déjà au catalogue (models.dev, 23/11/2026)"
+  },
+  {
+   "titre": "DeepSeek V4.1 Flash 1017 Ultra-fast",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "variante technique d'un modèle déjà sorti"
+  },
+  {
+   "titre": "Olmicro (Ai2)",
+   "source": "WebSearch (presse)",
+   "raison": "petits modèles de base de recherche ; page officielle non vérifiable (domaine bloqué) : écarté dans le doute"
+  },
+  {
+   "titre": "Qwen4-35B-A3B",
+   "source": "WebSearch (presse)",
+   "raison": "annonce datée du 04/12, hors période : à revoir la semaine prochaine"
+  },
+  {
+   "titre": "Mistral Crash Dynamics, CellGemma, MedGemma 2, Mistral Multimodal Embed",
+   "source": "WebSearch (presse)",
+   "raison": "hors IA générative grand public (simulation, biologie, santé) ou embedding"
+  },
+  {
+   "titre": "Autres éléments (Anthropic : déclaration commune sur la cryptographie post-quantique)",
+   "source": "Anthropic",
+   "raison": "pas une sortie de modèle"
+  }
+ ],
+ "sources_en_panne": [
+  "OpenAI (refus du proxy réseau : domaine non autorisé)",
+  "Google DeepMind (refus du proxy réseau : domaine non autorisé)",
+  "Google (blog IA) (refus du proxy réseau : domaine non autorisé)",
+  "Mistral AI (refus du proxy réseau : domaine non autorisé)",
+  "ElevenLabs (refus du proxy réseau : domaine non autorisé)",
+  "Hugging Face (comptes officiels) (refus du proxy réseau : domaine non autorisé)",
+  "TechCrunch (refus du proxy réseau : domaine non autorisé)",
+  "Ars Technica (refus du proxy réseau : domaine non autorisé)",
+  "The Decoder (refus du proxy réseau : domaine non autorisé)",
+  "OpenRouter (catalogue) (refus du proxy réseau : domaine non autorisé)"
+ ]
+}

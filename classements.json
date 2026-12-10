@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-26",
+ "maj": "2026-12-10",
  "source": {
   "nom": "Arena (LMArena)",
   "licence": "CC BY 4.0",
@@ -11,7 +11,7 @@
    "id": "images",
    "label": "Images",
    "description": "Créer une image à partir d'un texte (visuels, illustrations, publicités).",
-   "date_arena": "2026-11-20",
+   "date_arena": "2026-12-08",
    "modeles": [
     {
      "rang": 1,
@@ -19,8 +19,8 @@
      "reglage": "",
      "labo": "openai",
      "score": 1429,
-     "marge": 5,
-     "votes": 73040,
+     "marge": 4,
+     "votes": 92974,
      "licence": "Proprietary"
     },
     {
@@ -28,9 +28,9 @@
      "nom": "GPT-Image-2.6 Sunburst",
      "reglage": "GPT-Image-2.6 Sunburst (Medium)",
      "labo": "openai",
-     "score": 1412,
-     "marge": 9,
-     "votes": 7168,
+     "score": 1415,
+     "marge": 6,
+     "votes": 23370,
      "licence": "Proprietary"
     },
     {
@@ -38,29 +38,29 @@
      "nom": "GPT-Image-2.5 Flare",
      "reglage": "",
      "labo": "openai",
-     "score": 1400,
-     "marge": 5,
-     "votes": 72202,
+     "score": 1399,
+     "marge": 4,
+     "votes": 91690,
      "licence": "Proprietary"
     },
     {
      "rang": 4,
-     "nom": "MAI-Image-2.7",
-     "reglage": "",
-     "labo": "microsoft-ai",
-     "score": 1385,
-     "marge": 10,
-     "votes": 4485,
+     "nom": "GPT-Image-2",
+     "reglage": "GPT-Image-2 (Medium)",
+     "labo": "openai",
+     "score": 1381,
+     "marge": 4,
+     "votes": 122180,
      "licence": "Proprietary"
     },
     {
      "rang": 5,
-     "nom": "GPT-Image-2",
-     "reglage": "GPT-Image-2 (Medium)",
-     "labo": "openai",
-     "score": 1382,
-     "marge": 4,
-     "votes": 112925,
+     "nom": "MAI-Image-2.7",
+     "reglage": "",
+     "labo": "microsoft-ai",
+     "score": 1377,
+     "marge": 10,
+     "votes": 4680,
      "licence": "Proprietary"
     }
    ]
@@ -69,16 +69,16 @@
    "id": "video",
    "label": "Vidéo",
    "description": "Créer une courte vidéo à partir d'un texte.",
-   "date_arena": "2026-11-09",
+   "date_arena": "2026-11-30",
    "modeles": [
     {
      "rang": 1,
      "nom": "Gemini Omni 1.2 Flash",
      "reglage": "",
      "labo": "google",
-     "score": 1540,
-     "marge": 16,
-     "votes": 1714,
+     "score": 1541,
+     "marge": 8,
+     "votes": 32626,
      "licence": "Proprietary"
     },
     {
@@ -86,9 +86,9 @@
      "nom": "Gemini Omni 1.1 Flash",
      "reglage": "",
      "labo": "google",
-     "score": 1513,
+     "score": 1514,
      "marge": 15,
-     "votes": 1792,
+     "votes": 1786,
      "licence": "Proprietary"
     },
     {
@@ -96,19 +96,19 @@
      "nom": "Gemini Omni Flash",
      "reglage": "gemini-omni-flash",
      "labo": "google",
-     "score": 1509,
+     "score": 1511,
      "marge": 8,
-     "votes": 46707,
+     "votes": 57873,
      "licence": "Proprietary"
     },
     {
      "rang": 4,
-     "nom": "FLUX 3 Video",
-     "reglage": "",
-     "labo": "bfl",
-     "score": 1491,
-     "marge": 17,
-     "votes": 1314,
+     "nom": "Kling 4.0",
+     "reglage": "kling-4.0-20261103",
+     "labo": "kling",
+     "score": 1505,
+     "marge": 16,
+     "votes": 1366,
      "licence": "Proprietary"
     },
     {
@@ -116,9 +116,9 @@
      "nom": "Grok Imagine Video 1.5",
      "reglage": "",
      "labo": "xai",
-     "score": 1488,
+     "score": 1487,
      "marge": 19,
-     "votes": 1249,
+     "votes": 1248,
      "licence": "Proprietary"
     }
    ]
@@ -127,16 +127,16 @@
    "id": "sites",
    "label": "Sites web",
    "description": "Créer une page ou un site web complet à partir d'une demande.",
-   "date_arena": "2026-11-23",
+   "date_arena": "2026-12-08",
    "modeles": [
     {
      "rang": 1,
      "nom": "Claude Fable 5.2",
      "reglage": "Claude Fable 5.2 (xHigh)",
      "labo": "anthropic",
-     "score": 1822,
-     "marge": 15,
-     "votes": 2159,
+     "score": 1817,
+     "marge": 13,
+     "votes": 2856,
      "licence": "Proprietary"
     },
     {
@@ -144,9 +144,9 @@
      "nom": "Claude Opus 5.5",
      "reglage": "Claude Opus 5.5 (Max)",
      "labo": "anthropic",
-     "score": 1820,
-     "marge": 11,
-     "votes": 5121,
+     "score": 1817,
+     "marge": 10,
+     "votes": 5914,
      "licence": "Proprietary"
     },
     {
@@ -154,29 +154,29 @@
      "nom": "Claude Sonnet 5.5",
      "reglage": "Claude Sonnet 5.5 (xHigh)",
      "labo": "anthropic",
-     "score": 1773,
+     "score": 1772,
      "marge": 9,
-     "votes": 6973,
+     "votes": 7945,
      "licence": "Proprietary"
     },
     {
      "rang": 4,
-     "nom": "Gemini 4 Carbon",
-     "reglage": "Gemini 4 Carbon (High)",
-     "labo": "google",
+     "nom": "GPT-6.2 Astra",
+     "reglage": "GPT-6.2 Astra (Max)",
+     "labo": "openai",
      "score": 1769,
-     "marge": 15,
-     "votes": 2091,
+     "marge": 12,
+     "votes": 3447,
      "licence": "Proprietary"
     },
     {
      "rang": 5,
-     "nom": "Gemini 4 Neon",
-     "reglage": "Gemini 4 Neon (xHigh)",
-     "labo": "google",
-     "score": 1765,
-     "marge": 14,
-     "votes": 2308,
+     "nom": "GPT-6 Astra",
+     "reglage": "GPT-6 Astra (Max)",
+     "labo": "openai",
+     "score": 1764,
+     "marge": 8,
+     "votes": 10559,
      "licence": "Proprietary"
     }
    ]
@@ -301,16 +301,16 @@
    "id": "documents",
    "label": "Documents",
    "description": "Lire et analyser des PDF et des fichiers (rapports, études).",
-   "date_arena": "2026-11-09",
+   "date_arena": "2026-11-30",
    "modeles": [
     {
      "rang": 1,
      "nom": "Claude Fable 5.1",
      "reglage": "Claude Fable 5.1 (Max)",
      "labo": "anthropic",
-     "score": 1515,
+     "score": 1514,
      "marge": 15,
-     "votes": 1453,
+     "votes": 1443,
      "licence": "Proprietary"
     },
     {
@@ -320,7 +320,7 @@
      "labo": "anthropic",
      "score": 1509,
      "marge": 6,
-     "votes": 16189,
+     "votes": 16105,
      "licence": "Proprietary"
     },
     {
@@ -328,9 +328,9 @@
      "nom": "Claude Opus 4.6",
      "reglage": "Claude Opus 4.6 (High)",
      "labo": "anthropic",
-     "score": 1508,
+     "score": 1507,
      "marge": 6,
-     "votes": 29456,
+     "votes": 29352,
      "licence": "Proprietary"
     },
     {
@@ -338,9 +338,9 @@
      "nom": "Claude Fable 5",
      "reglage": "Claude Fable 5 (High)",
      "labo": "anthropic",
-     "score": 1497,
+     "score": 1496,
      "marge": 7,
-     "votes": 12357,
+     "votes": 12299,
      "licence": "Proprietary"
     },
     {
@@ -348,9 +348,9 @@
      "nom": "Claude Opus 4.7",
      "reglage": "Claude Opus 4.7 (High)",
      "labo": "anthropic",
-     "score": 1496,
-     "marge": 6,
-     "votes": 23327,
+     "score": 1495,
+     "marge": 7,
+     "votes": 23250,
      "licence": "Proprietary"
     }
    ]

@@ -43,7 +43,7 @@ REGLAGES = r"\s*\((?:high|max|xhigh|medium|low|minimal|search|thinking)\)\s*$"
 
 
 # Noms qu'Arena écrit autrement que le labo (à compléter au besoin).
-NOMS = {"gemini-omni-flash": "Gemini Omni Flash"}
+NOMS = {"gemini-omni-flash": "Gemini Omni Flash", "kling-4.0-20261103": "Kling 4.0"}
 
 
 def nom_de_base(nom):

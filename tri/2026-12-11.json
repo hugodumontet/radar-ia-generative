@@ -1,0 +1,44 @@
+{
+ "publication": "2026-12-11",
+ "debut": "2026-12-04",
+ "fin": "2026-12-10",
+ "retenus": [
+  "Nano Banana 3",
+  "Muse Ember 1.1"
+ ],
+ "ecartes": [
+  {
+   "titre": "Qwen4-35B-A3B",
+   "source": "Epoch AI / WebSearch",
+   "raison": "déjà chez Epoch (04/12/2026), pas besoin de l'ajouter à sorties.json"
+  },
+  {
+   "titre": "SPECTER3 (Ai2)",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "modèle d'embedding de documents scientifiques, hors critères"
+  },
+  {
+   "titre": "MiniMax M4, Gemini 4 Live, GLM-5.4, Amazon Ergo",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "sortis avant la période (déjà examinés le 04/12)"
+  },
+  {
+   "titre": "Autres éléments (déclaration commune Anthropic/OpenAI sur la cryptographie, mise à jour du rapport de risques Anthropic, standard de jetons pour agents)",
+   "source": "Anthropic / WebSearch",
+   "raison": "pas des sorties de modèle"
+  }
+ ],
+ "sources_en_panne": [
+  "OpenAI (openai.com)",
+  "Google DeepMind (deepmind.google)",
+  "Google blog IA (blog.google)",
+  "Mistral AI (mistral.ai)",
+  "ElevenLabs (elevenlabs.io)",
+  "Hugging Face (huggingface.co)",
+  "TechCrunch (techcrunch.com)",
+  "Ars Technica (arstechnica.com)",
+  "The Decoder (the-decoder.com)",
+  "OpenRouter (openrouter.ai)",
+  "models.dev"
+ ]
+}

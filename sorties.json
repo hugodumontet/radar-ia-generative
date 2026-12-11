@@ -1,6 +1,11 @@
 {
- "maj": "2026-12-04",
+ "maj": "2026-12-11",
  "semaines": [
+  {
+   "publication": "2026-12-11",
+   "debut": "2026-12-04",
+   "fin": "2026-12-10"
+  },
   {
    "publication": "2026-12-04",
    "debut": "2026-11-27",
@@ -28,6 +33,28 @@
   }
  ],
  "sorties": [
+  {
+   "nom": "Nano Banana 3",
+   "fournisseur": "Google DeepMind",
+   "date": "2026-12-08",
+   "modalites": "I",
+   "lien": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "reperes": [
+    {
+     "source": "9to5Google",
+     "lien": "https://9to5google.com/2026/12/08/nano-banana-3-launch/"
+    }
+   ],
+   "publication": "2026-12-11"
+  },
+  {
+   "nom": "Muse Ember 1.1",
+   "fournisseur": "Meta AI",
+   "date": "2026-12-08",
+   "modalites": "T",
+   "lien": "https://research.meta.ai/blog/muse-ember-1.1",
+   "publication": "2026-12-11"
+  },
   {
    "nom": "Amazon Ergo",
    "fournisseur": "Amazon",

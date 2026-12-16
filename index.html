@@ -210,7 +210,7 @@ select,.ms-btn{appearance:none;-webkit-appearance:none;background-image:url("dat
 .dico .lnk{margin-left:auto;font-size:13px;padding:0 10px;height:34px}
 /* v25 : tableaux tablette et ordinateur */
 .t25 table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
-.t25 th{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--marine);font-weight:700;padding:11px 10px;background:var(--fond);white-space:nowrap}
+.t25 th{position:sticky;top:var(--navh,env(safe-area-inset-top,0px));z-index:2;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--marine);font-weight:700;padding:11px 10px;background:var(--fond);white-space:nowrap}
 .t25 th:first-child{border-top-left-radius:9px}.t25 th:last-child{border-top-right-radius:9px}
 .t25 th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 @media (hover:hover){.t25 th button:hover{color:var(--teal)}}
@@ -302,29 +302,14 @@ summary>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
 }
 #count{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 16px)}
 /* ---------- Quel modèle pour quel usage (v17) ---------- */
-.utabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-@media (max-width:760px){.utabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.utabs button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:6px 8px;border:1px solid var(--fond);border-radius:8px;background:var(--nuit);color:var(--menthe);cursor:pointer;line-height:1.2}
-.utabs button[aria-selected="true"]{background:var(--fond);color:var(--marine)}
-@media (hover:hover){.utabs button:hover:not([aria-selected="true"]){background:var(--survol)}}
-.utabs button:focus-visible,.upanel:focus-visible{outline:2px solid var(--blanc);outline-offset:2px}
 .udesc{margin:0;color:var(--menthe);font-size:14px}
-.urank{list-style:none;margin:0;padding:0}
-.urank li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--c-line)}
-.urank .rg{font-family:var(--f-display);font-size:22px;line-height:1.1;color:var(--fond)}
-.urank .nm{font-weight:700;overflow-wrap:anywhere}
-.urank .og{color:var(--menthe);font-size:13px}
-.urank .px{display:block;font-size:14px;margin-top:3px;font-variant-numeric:tabular-nums}
-.urank .px b{font-weight:700;color:var(--blanc)}
-.urank .px.na{color:var(--menthe);font-size:13px}
-.urank .promo{display:block;font-size:13px;color:var(--fond);margin-top:2px}
 .usubs{border-top:1px solid var(--c-line);padding-top:14px;margin-top:6px;font-size:14px}
 .usubs h3{font-size:14px;margin:0 0 6px;color:var(--blanc)}
 .usubs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .usubs a{font-weight:600}
 .usubs .note{margin-top:6px}
 .unote{color:var(--menthe)}
-@media (prefers-reduced-motion:no-preference){.chip,.cta,.more,.seg button,.utabs button,.lnk,.totop{transition:background .15s,color .15s}}
+@media (prefers-reduced-motion:no-preference){.chip,.cta,.more,.seg button,.lnk,.totop{transition:background .15s,color .15s}}
 @media (prefers-reduced-motion:reduce){.chev svg{transition:none}}
 
 /* ---------- v18 : haut de page en deux colonnes, guide visible ---------- */
@@ -361,13 +346,6 @@ summary>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
 .gmore-in h3+p,.gmore-in h3+ul{margin-bottom:6px}
 @media (max-width:900px){.gmore-in{grid-template-columns:minmax(0,1fr);gap:16px}}
 
-/* ---------- v18 : top 5 en ligne ---------- */
-.urank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:4px}
-.urank li{display:flex;flex-direction:column;gap:8px;padding:14px;border:0;border-radius:8px;background:var(--tag);min-width:0}
-.urank .ubody{display:flex;flex-direction:column;gap:2px;min-width:0}
-.urank .og{font-size:13px}
-.urank .px{display:flex;flex-direction:column;gap:1px;margin-top:8px}
-.urank .px.na{display:block}
 .uunit{display:block;margin-top:4px;font-weight:600;color:var(--blanc)}
 .usubs ul{gap:8px 12px}
 .usubs li{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -375,13 +353,7 @@ summary>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
 .usubs a{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--c-line);border-radius:var(--r-pilule);text-decoration:none;color:var(--blanc);font-weight:600;font-size:13.5px}
 .usubs a b{color:var(--fond)}
 @media (hover:hover){.usubs a:hover{background:var(--survol)}}
-@media (max-width:1099px){.urank{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:599px){
-  .urank{grid-template-columns:minmax(0,1fr);gap:0}
-  .urank li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--c-line);border-radius:0;background:none}
-  .urank .px{flex-direction:row;flex-wrap:wrap;gap:0 12px;margin-top:3px}
-  .usubs li{width:100%}.ulab{width:100%}
-}
+@media (max-width:599px){.usubs li{width:100%}.ulab{width:100%}}
 /* ---------- v19 : bande « en développement » et pastille Bêta ---------- */
 .bandeau{background:var(--fond);color:var(--nuit);font-size:14px;line-height:1.4}
 .bandeau-in{max-width:1800px;margin:0 auto;display:flex;align-items:center;gap:8px 12px;padding:6px 4px 6px max(clamp(16px,2.5vw,40px),env(safe-area-inset-left,0px))}
@@ -437,7 +409,6 @@ summary>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
   .stamp-row .avis,.hero .stamp-row .avis{min-height:36px}
   .seg button{min-height:34px;padding:6px 12px;font-size:13.5px}
   .controls{gap:10px 16px}
-  .utabs button{min-height:40px;font-size:13.5px}
   .week a,.week .wi{padding:8px 0}
   .chip{min-height:34px}
 }
@@ -556,6 +527,156 @@ h2[tabindex="-1"]:focus{outline:none}
 }
 /* Safari : la liste de tri invisible dépassait du bouton ↕ et faisait glisser la page */
 .sortbtn{overflow:hidden}.sortbtn select{min-width:0;max-width:100%}
+
+/* ---------- v25.2 : graphiques, usages en une colonne, méthode sans cartes imbriquées ---------- */
+#chart svg text.yr{fill:var(--blanc);font-weight:700}
+.pie{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 32px;align-items:start}
+.pie-svg{display:block;margin:0 auto}
+.pie-svg path{transition:opacity .15s}
+.pie.hl path:not(.on){opacity:.3}
+.pie-svg .pie-n{font-family:var(--f-display);font-size:26px;fill:var(--blanc)}
+.pie-svg .pie-l{font-size:12px;fill:var(--menthe)}
+.pie-leg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;min-width:0}
+.pg{min-width:0}
+.pg:nth-child(n+3){grid-column:1/-1}
+.pg h3{display:flex;align-items:center;gap:8px;margin:0;padding-bottom:6px;font-size:14px;color:var(--blanc);border-bottom:1px solid var(--c-line)}
+.pg h3 i{width:12px;height:12px;border-radius:3px;flex:none}
+.pg .pv{margin-left:auto;font-variant-numeric:tabular-nums}
+.pg .pp{width:48px;text-align:right;color:var(--menthe);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.pg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:24px}
+.pg li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13.5px;border-bottom:1px solid rgba(233,255,249,.07);cursor:default}
+.pg li .pn{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg li .flg{flex:none}
+.pg li .pv{color:var(--blanc)}
+@media (hover:hover){.pg li:hover{background:var(--survol)}}
+@media (max-width:899px){.pie{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:599px){.pg ul{grid-template-columns:minmax(0,1fr)}.pie-leg{grid-template-columns:minmax(0,1fr)}.pg:nth-child(n+3){grid-column:auto}}
+
+.ucats{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:16px;align-items:start}
+.ulist{display:flex;flex-direction:column;gap:8px;min-width:0}
+.uch{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px;min-height:60px;cursor:pointer;border:1px solid var(--c-line);border-radius:10px;background:rgba(11,21,36,.25)}
+.uch:focus-visible{outline:2px solid var(--blanc);outline-offset:2px}
+@media (hover:hover){.uch:not([aria-selected="true"]):hover{background:var(--survol)}}
+.uch[aria-selected="true"]{background:var(--fond);border-color:var(--fond)}
+.uch[aria-selected="true"] .ul,.uch[aria-selected="true"] .u1{color:var(--marine)}
+.uch[aria-selected="true"] .ico{background:var(--marine);color:var(--fond)}
+.uch .ico{width:38px;height:38px;border-radius:10px}
+.uch .ico svg{width:22px;height:22px}
+.uch .txt{display:flex;flex-direction:column;min-width:0}
+.uch .ul{font-weight:700;color:var(--blanc);font-size:16px}
+.uch .u1{font-size:12.5px;color:var(--menthe);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucp{min-width:0;padding:2px 18px 16px;border:1px solid var(--fond);border-radius:10px;background:rgba(11,21,36,.25);animation:fade25 .25s ease}
+.ucp:focus-visible{outline:2px solid var(--blanc);outline-offset:2px}
+.ulist{position:sticky;top:calc(var(--navh,0px) + 10px)}
+@media (max-width:1099px){.ucats{grid-template-columns:200px minmax(0,1fr)}}
+.ucg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px 32px}
+.ucg>.ug1:only-child{grid-column:1/-1}
+.ucp .udesc{margin:10px 0 4px;color:var(--menthe);font-size:14px}
+.ur5,.ur3{list-style:none;margin:0;padding:0}
+.ur5 li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--c-line)}
+.ur5 .rg,.ur3 .rg{font-family:var(--f-display);font-size:20px;line-height:1;color:var(--fond)}
+.ur5 .ubody{display:flex;flex-direction:column;min-width:0}
+.ur5 .nm,.ur3 .nm{font-weight:700;color:var(--blanc);overflow-wrap:anywhere}
+.ur5 .og,.ur3 .og{font-size:13px;color:var(--menthe)}
+.ur5 .px{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.ur5 .px b{color:var(--blanc)}
+.ur5 .px.na{color:var(--menthe);font-size:12.5px;max-width:20ch}
+.ur5 .promo{display:block;font-size:12px;color:var(--fond)}
+.ucp .uarena{margin:8px 0 0;font-size:12.5px}
+.ucp .uunit{margin:2px 0 0;font-size:12.5px}
+.ust{margin:10px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--fond)}
+.useg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.useg button{font:inherit;font-size:13.5px;font-weight:600;min-height:40px;padding:0 14px;border:1px solid var(--fond);border-radius:var(--r-pilule);background:var(--nuit);color:var(--menthe);cursor:pointer}
+.useg button[aria-pressed="true"]{background:var(--fond);color:var(--marine)}
+@media (hover:hover){.useg button:not([aria-pressed="true"]):hover{background:var(--survol)}}
+.useg button:focus-visible{outline:2px solid var(--blanc);outline-offset:2px}
+.ur3 li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--c-line)}
+.ucp .usubs{margin-top:14px}
+@media (max-width:899px){.ucg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:599px){
+  .ucp{padding:2px 10px 12px}
+  .ucp .useg button{padding:0 10px;font-size:12.5px}
+  .ucp .usubs li{flex-wrap:wrap}
+  .ur5 li{grid-template-columns:28px minmax(0,1fr)}
+  .ur5 .px{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:0 12px;align-items:baseline;text-align:left}
+  .ur5 .px.na{max-width:none}
+  .ur3 li{grid-template-columns:28px minmax(0,1fr)}
+  .ur3 .og{grid-column:2;margin-top:-10px}
+  .useg button{min-height:44px}
+}
+
+.guide.meth{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.guide.meth>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 14px;align-content:start;padding:18px 24px 18px 0}
+.guide.meth>div+div{padding-left:24px;border-left:1px solid var(--c-line)}
+.guide.meth>div:last-child{padding-right:0}
+.guide.meth .retour{grid-column:1/-1}
+.mico{width:40px;height:40px;border-radius:10px;background:var(--tag);color:var(--fond);display:grid;place-items:center}
+.mico svg{width:22px;height:22px}
+.mtx{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mtx h3{margin:8px 0 0;font-size:16px;color:var(--blanc)}
+.mtx .lead{color:var(--blanc)}
+.guide .chk{list-style:none;padding:0;gap:6px}
+.guide .chk li{position:relative;padding-left:24px}
+.guide .chk li::before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border-left:2px solid var(--fond);border-bottom:2px solid var(--fond);transform:rotate(-45deg)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--menthe)}
+.steps li{counter-increment:st;position:relative;padding-left:34px;min-height:24px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--fond);color:var(--marine);font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{color:var(--blanc)}
+@media (max-width:1099px){.guide.meth{grid-template-columns:minmax(0,1fr)}.guide.meth>div,.guide.meth>div+div{padding:18px 0;border-left:0}.guide.meth>div+div{border-top:1px solid var(--c-line)}.guide.meth>div:first-child{padding-top:4px}}
+@media (max-width:599px){.guide.meth>div{display:flow-root}.guide.meth .mico{float:left;width:36px;height:36px;margin:0 12px 6px 0}.guide.meth .mtx h3{margin:0;line-height:36px}.guide.meth .mtx{display:block}.guide.meth .mtx>*+*{margin-top:8px}.guide.meth .retour{display:flex;margin-bottom:12px}}
+@media (max-width:899px){.ur5 li{grid-template-columns:28px minmax(0,1fr)}.ur5 .px{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:0 12px;align-items:baseline;text-align:left}.ur5 .px.na{max-width:none}}
+
+/* v25.2 : tablette, la colonne et le contenu ont la même hauteur (contenu compacté, colonne étirée) */
+@media (min-width:600px) and (max-width:1099px){
+  .ucats{align-items:stretch}
+  .ulist{position:static}
+  .ulist .uch{flex:1}
+  .ucp{padding:0 16px 12px}
+  .ucp .useg{margin-top:12px}
+  .ucp .udesc{margin:8px 0 2px}
+  .ur5 li{padding:7px 0}
+  .ucp .usubs{margin-top:10px;padding-top:10px}
+  .ucp .usubs h3{margin:0 0 6px;font-size:13px}
+  .ucp .usubs ul{gap:6px}
+  .ucp .usubs li{gap:6px;flex-wrap:wrap}
+  .ucp .usubs a{min-height:36px;padding:0 10px;font-size:12.5px}
+  .ucp .usubs .note{margin-top:6px}
+}
+/* v25.2 : téléphone et tablette, contenu à la hauteur de la colonne (abonnements sous le bloc) */
+.uabos{grid-column:1/-1}
+.uabos .usubs{margin-top:0}
+@media (min-width:1100px){.uabos{display:none}}
+@media (max-width:1099px){
+  .ucp .usubs{display:none}
+  .ucats{align-items:stretch}
+  .ulist{position:static;justify-content:stretch}
+  .ulist .uch{flex:1 1 0}
+  .ucp{display:flex;flex-direction:column}
+  .ucp .udesc{margin-top:8px}
+  .ur5 li{padding:7px 0}
+  .ucp .uarena{margin-top:6px}
+}
+@media (max-width:599px){
+  .ucp .udesc{font-size:13px;line-height:1.35}
+  .ur5 .nm{font-size:14.5px;line-height:1.25}
+  .ur5 .og,.ur5 .px{font-size:12.5px}
+  .ucp .uunit{display:none}
+}
+/* Tablette : colonne à gauche, noms des catégories seuls. Téléphone : rangée de noms au-dessus (3 × 2), contenu en pleine largeur. */
+@media (min-width:600px) and (max-width:1099px){
+  .ucats{grid-template-columns:170px minmax(0,1fr)}
+  .uch{grid-template-columns:minmax(0,1fr);padding:8px 16px;min-height:48px}
+  .uch .ico,.uch .u1{display:none}
+}
+@media (max-width:599px){
+  .ucats{grid-template-columns:minmax(0,1fr);gap:10px}
+  .ulist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ulist .uch{flex:none;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:0 4px;min-height:44px;border-radius:var(--r-pilule)}
+  .uch .ico,.uch .u1{display:none}
+  .uch .ul{font-size:13px}
+  .ucp .useg{gap:5px;margin-top:10px}
+  .ucp .useg button{min-height:40px;padding:0 10px;font-size:12.5px}
+}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -590,18 +711,8 @@ h2[tabindex="-1"]:focus{outline:none}
         <div class="card kpi" data-kf="open" role="link" tabindex="0"><span class="label">Sorties open source</span><span class="fl" aria-hidden="true">→</span><span class="v" id="k-open">–</span><span class="d" id="k-open-d"></span></div>
         <div class="card kpi" data-kf="europe" role="link" tabindex="0"><span class="label">Modèles sortis en Europe</span><span class="fl" aria-hidden="true">→</span><span class="v" id="k-eu">–</span><span class="d" id="k-eu-d"></span></div>
       </section>
-      <a class="cta" href="#week-title">Voir les sorties de la semaine <span aria-hidden="true">↓</span></a>
     </div>
   </header>
-
-  <section class="card explain" data-vue="accueil" aria-labelledby="explain-title">
-    <div class="xrow">
-      <h2 id="explain-title" class="xt">Quels modèles d'IA générative ?</h2>
-      <p><span class="badge b-fr">Dès leur sortie</span> Les nouveaux modèles d'une soixantaine de labos (OpenAI, Google, Mistral…), ajoutés chaque vendredi.</p>
-      <p><span class="badge b-fr">Tout l'historique</span> Les modèles qui ont marqué l'IA, des premiers réseaux de neurones aux grands modèles d'aujourd'hui.</p>
-      <a class="xtog" id="xtog" href="#methode">En savoir plus <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
 
   <div class="dash">
   <section class="card" id="chart-sec" data-vue="accueil" aria-labelledby="chart-title">
@@ -639,29 +750,23 @@ h2[tabindex="-1"]:focus{outline:none}
     <h2 id="aussi-title">Aussi dans le radar</h2>
     <ul>
       <li><button type="button" data-go="sorties"><span><b>Les sorties de la semaine</b><small id="aussi-s">Les nouveaux modèles de la semaine</small></span><span class="fl" aria-hidden="true">→</span></button></li>
-      <li id="aussi-u-li"><button type="button" data-go="usages"><span><b>Quel modèle pour quel usage ?</b><small>Images, vidéo, code, recherche web… avec les prix</small></span><span class="fl" aria-hidden="true">→</span></button></li>
+      <li id="aussi-u-li"><button type="button" data-go="usages"><span><b>Quel modèle choisir pour chaque usage ?</b><small>Texte, images, vidéo, code, documents, recherche : le top 3, avec les prix</small></span><span class="fl" aria-hidden="true">→</span></button></li>
       <li><button type="button" data-go="catalogue"><span><b>Le catalogue</b><small id="aussi-c">Tous les modèles, filtrables</small></span><span class="fl" aria-hidden="true">→</span></button></li>
     </ul>
   </section>
 
   <section class="card" aria-labelledby="usage-title" id="usage-sec" data-vue="usages" hidden>
-    <div class="ph"><h2 id="usage-title" tabindex="-1">Quel modèle pour quel usage ?</h2><span class="count" id="usage-date"></span><button type="button" class="howto" data-how="2" data-from="usages">Comment c'est fait ?</button></div>
-    <p class="note usage-intro">Les 5 modèles préférés des internautes qui les comparent à l'aveugle, avec leur prix. Choisissez un usage.<span class="uunit" id="uunit"></span></p>
-    <div class="utabs" role="tablist" aria-label="Usages" id="utabs"></div>
-    <div class="upanel" role="tabpanel" id="upanel" tabindex="0">
-      <p class="udesc" id="udesc"></p>
-      <p class="note uarena" id="uarena"></p>
-      <ol class="urank" id="urank"></ol>
-      <div class="usubs" id="usubs"></div>
-    </div>
+    <div class="ph"><h2 id="usage-title" tabindex="-1">Quel modèle choisir pour chaque usage ?</h2><span class="count" id="usage-date"></span><button type="button" class="howto" data-how="2" data-from="usages">Comment c'est fait ?</button></div>
+    <p class="note usage-intro">Le top 3 de chaque usage, un seul modèle par labo, d'après les votes à l'aveugle des internautes. Choisissez ce que vous voulez faire.</p>
+    <div class="ucats" id="ucats"></div>
     <p class="note unote" id="unote"></p>
   </section>
 
   <section class="card" aria-labelledby="cat-title" id="cat-sec" data-vue="catalogue">
-    <div class="ph"><h2 id="cat-title" tabindex="-1">Catalogue des modèles</h2><span class="note sort-hint">Triez par date de sortie ou par paramètres avec les flèches ↕</span><button type="button" class="howto" data-how="0" data-from="catalogue">Comment c'est fait ?</button></div>
+    <div class="ph"><h2 id="cat-title" tabindex="-1">Catalogue des modèles</h2><span class="note sort-hint">Triez par date de sortie avec la flèche ↕</span><button type="button" class="howto" data-how="0" data-from="catalogue">Comment c'est fait ?</button></div>
     <div class="cat-filters">
       <div class="field f-search"><label class="label" for="q">Rechercher</label>
-        <div class="srow"><input type="search" id="q" placeholder="Modèle ou fournisseur, ex. Claude, Qwen, Mistral"><button class="ftog" id="ftog" type="button" aria-expanded="false" aria-controls="fpanel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /> </svg>Filtres<span id="fcount"></span></button><span class="sortbtn" title="Trier"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 9l4 -4l4 4m-4 -4v14" /> <path d="M21 15l-4 4l-4 -4m4 4v-14" /> </svg><select id="sort-m" aria-label="Trier"><option value="2:-1">Plus récents</option><option value="2:1">Plus anciens</option><option value="7:-1">Plus de paramètres</option><option value="7:1">Moins de paramètres</option></select></span></div></div>
+        <div class="srow"><input type="search" id="q" placeholder="Modèle ou fournisseur, ex. Claude, Qwen, Mistral"><button class="ftog" id="ftog" type="button" aria-expanded="false" aria-controls="fpanel"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /> </svg>Filtres<span id="fcount"></span></button><span class="sortbtn" title="Trier"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 9l4 -4l4 4m-4 -4v14" /> <path d="M21 15l-4 4l-4 -4m4 4v-14" /> </svg><select id="sort-m" aria-label="Trier"><option value="2:-1">Plus récents</option><option value="2:1">Plus anciens</option></select></span></div></div>
       <div class="fpanel" id="fpanel">
         <div class="field"><label class="label" for="f-country">Pays</label><select id="f-country"></select></div>
         <div class="field"><label class="label" for="f-org">Fournisseur</label><select id="f-org"></select></div>
@@ -686,7 +791,7 @@ h2[tabindex="-1"]:focus{outline:none}
   <button class="totop" id="totop" type="button" hidden aria-label="Revenir en haut de la page"><span aria-hidden="true">↑</span> Haut de page</button>
 
   <details class="card about notes" data-vue="catalogue">
-    <summary><span><h2>Lire le catalogue</h2><span class="sum-d">Types d'accès, paramètres, modalités et liens</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+    <summary><span><h2>Lire le catalogue</h2><span class="sum-d">Types d'accès, modalités, paramètres et liens</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
     <div class="guide">
       <div>
         <h3>Types d'accès</h3>
@@ -701,7 +806,7 @@ h2[tabindex="-1"]:focus{outline:none}
       <div>
         <h3>Colonnes et badges</h3>
         <ul>
-          <li><b>Paramètres</b> : estimations Epoch, affichées « – » quand l'éditeur ne les publie pas.</li>
+          <li><b>Paramètres</b> : taille du modèle (estimation Epoch AI), indiquée sous son nom seulement quand elle est connue.</li>
           <li><b>Nouveau</b> : sorti dans les 14 jours précédant la publication affichée.</li>
           <li><b>Pays</b> : drapeau du pays du fournisseur principal.</li>
           <li><b>Modalités</b> : <span class="lgm"></span> déduites des tâches renseignées par Epoch AI ou models.dev. « Comprend les images » : le modèle analyse des images en entrée, sans forcément en créer.</li>
@@ -718,26 +823,44 @@ h2[tabindex="-1"]:focus{outline:none}
 
   <details class="card about" id="methode" data-vue="methode">
     <summary><span><h2>Méthode et sources</h2><span class="sum-d">Ce qui entre dans le radar, sorties de la semaine, classements et prix</span></span><span class="chev" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-    <div class="guide g2">
+    <div class="guide meth">
         <div>
+          <span class="mico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v2.2a2 2 0 0 1-.6 1.4L15 12v7l-6 2v-8.5L4.5 7.5A2 2 0 0 1 4 6.2z"/></svg></span>
+          <div class="mtx">
           <h3>Ce qui entre dans le radar</h3>
-          <p>Un modèle qui génère du contenu (texte, code, image, vidéo, audio), quelle que soit sa date de sortie, s'il remplit au moins une condition :</p>
-          <ul>
+          <p class="lead">Un modèle qui crée du contenu (texte, code, image, vidéo, audio), quelle que soit sa date de sortie, s'il remplit au moins une de ces conditions :</p>
+          <ul class="chk">
             <li>il vient d'un des labos suivis (OpenAI, Google, Anthropic, Mistral, Meta, Alibaba, DeepSeek, Black Forest Labs, ElevenLabs…) ;</li>
             <li>le public peut l'utiliser (il est proposé sur <a href="https://models.dev" target="_blank" rel="noopener">models.dev</a> ou <a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a>) ;</li>
             <li><a href="https://epoch.ai/data/ai-models" target="_blank" rel="noopener">Epoch AI</a> le juge notable : très cité, très utilisé, coûteux à entraîner ou record.</li>
           </ul>
           <p>Les versions retravaillées par un autre labo à partir d'un modèle existant ne sont pas reprises. Pays et fournisseur : on retient le labo principal, celui qui publie le modèle.</p>
+          </div>
         </div>
         <div>
+          <span class="mico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M16 3v4M8 3v4M4 11h16"/><path d="M8 15h2v2H8z"/></svg></span>
+          <div class="mtx">
           <h3>Sorties de la semaine</h3>
-          <p>Chaque vendredi, le radar ajoute les modèles sortis du vendredi au jeudi précédents. Sources : annonces officielles (OpenAI, Google, Anthropic, Mistral, ElevenLabs, comptes Hugging Face des labos), le catalogue models.dev, et un repérage dans OpenRouter, TechCrunch, Ars Technica et The Decoder. Un modèle n'est retenu que si son labo l'a publié.</p>
-          <p>Un même modèle n'apparaît qu'une fois. Quand Epoch AI le recense, ses informations (paramètres, calcul) complètent la fiche.</p>
+          <p class="lead">Chaque vendredi matin, le radar ajoute les modèles sortis du vendredi au jeudi précédents.</p>
+          <ol class="steps">
+            <li><b>Repérage</b> dans les annonces officielles des labos, le catalogue models.dev, OpenRouter, TechCrunch, Ars Technica et The Decoder.</li>
+            <li><b>Tri</b> : un modèle n'est retenu que si son labo l'a publié.</li>
+            <li><b>Fusion</b> : un même modèle n'apparaît qu'une fois. Quand Epoch AI le recense, ses informations (paramètres, calcul) complètent la fiche.</li>
+          </ol>
+          </div>
         </div>
         <div>
+          <span class="mico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 9a2 2 0 0 1 0-4h2M19 9a2 2 0 0 0 0-4h-2"/></svg></span>
+          <div class="mtx">
           <h3>Classements et prix</h3>
-          <p>Classement <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">Arena</a> (licence CC BY 4.0) : des internautes comparent deux réponses à l'aveugle et votent. Seuls les modèles avec au moins 1 000 votes sont gardés.</p>
+          <p class="lead">Classement <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">Arena</a> (licence CC BY 4.0) : des internautes comparent deux réponses à l'aveugle et votent.</p>
+          <ul class="chk">
+            <li>6 catégories (texte, images, vidéo, code, documents, recherche), avec un top 3 par classement.</li>
+            <li>Un seul modèle par labo, son meilleur, pour voir tout le marché.</li>
+            <li>Seuls les modèles jugés dans au moins 1 000 duels sont gardés. Classements relus chaque jeudi.</li>
+          </ul>
           <p>Prix relevés à la main sur les pages tarifs officielles, convertis en euros au taux de la BCE.</p>
+          </div>
         </div>
     </div>
   </details>
@@ -784,14 +907,14 @@ const openMenus=new Set();
 document.addEventListener("click",e=>{openMenus.forEach(m=>{if(!m.root.contains(e.target))m.close()})});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openMenus.forEach(m=>{m.close();m.btn.focus()})});
 function makeMS(root,{presets,def,unit,labelledby,onChange}){
-  const m={root,preset:def,vals:new Set(),options:[]};
+  const m={root,preset:def,vals:new Set(),options:[],hide:new Set()};
   root.className="ms";
   root.innerHTML=`<button type="button" class="ms-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="${labelledby} ${root.id}-btn" id="${root.id}-btn"></button><div class="ms-menu" role="group" hidden></div>`;
   m.btn=root.querySelector(".ms-btn");m.menu=root.querySelector(".ms-menu");
   m.close=()=>{m.menu.hidden=true;m.btn.setAttribute("aria-expanded","false");openMenus.delete(m)};
   m.btn.addEventListener("click",()=>{if(m.menu.hidden){openMenus.forEach(x=>x.close());m.menu.hidden=false;m.btn.setAttribute("aria-expanded","true");openMenus.add(m)}else m.close()});
   m.render=()=>{
-    m.menu.innerHTML=presets.map(p=>`<label><input type="checkbox" data-p="${p.v}" ${m.preset===p.v?"checked":""}>${esc(p.l)}</label>`).join("")+"<hr>"+
+    m.menu.innerHTML=presets.filter(p=>!m.hide.has(p.v)||m.preset===p.v).map(p=>`<label><input type="checkbox" data-p="${p.v}" ${m.preset===p.v?"checked":""}>${esc(p.l)}</label>`).join("")+"<hr>"+
       m.options.map(o=>`<label><input type="checkbox" data-o="${esc(o.v)}" ${m.vals.has(o.v)?"checked":""}>${esc(o.l)}</label>`).join("");
     let txt;
     if(m.preset!==null)txt=presets.find(p=>p.v===m.preset).l;
@@ -809,13 +932,15 @@ function makeMS(root,{presets,def,unit,labelledby,onChange}){
 /* ---------- Catalogue ---------- */
 let msPeriod;
 function inPeriod(r){const d=r[2];if(msPeriod.preset==="all")return true;if(msPeriod.preset==="30"||msPeriod.preset==="90")return daysBetween(d,UPDATED)<=+msPeriod.preset;return msPeriod.vals.has(d.slice(0,4))}
-function passes(r){
+function passes(r){return passesEx(r,"")}
+// v25.2 : chaque filtre ne propose que des choix qui donnent au moins un modèle avec les autres filtres actifs.
+function passesEx(r,skip){
   if(state.q){const q=state.q.toLowerCase();if(!(r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)))return false}
-  if(state.country&&!(state.country==="@EU"?EU.has(ctyOf(r)[0]):ctyOf(r).includes(state.country)))return false;
-  if(state.org&&org1(r)!==state.org)return false;
-  if(state.acc&&ACC_GROUP[r[5]]!==state.acc&&r[5]!==state.acc)return false;
-  if(state.mod&&!r[4].includes(state.mod))return false;
-  return inPeriod(r)}
+  if(skip!=="country"&&state.country&&!(state.country==="@EU"?EU.has(ctyOf(r)[0]):ctyOf(r).includes(state.country)))return false;
+  if(skip!=="org"&&state.org&&org1(r)!==state.org)return false;
+  if(skip!=="acc"&&state.acc&&ACC_GROUP[r[5]]!==state.acc&&r[5]!==state.acc)return false;
+  if(skip!=="mod"&&state.mod&&!r[4].includes(state.mod))return false;
+  return skip==="period"||inPeriod(r)}
 function bindCatalogue(){
   msPeriod=makeMS($("f-period"),{presets:[{v:"30",l:"30 derniers jours"},{v:"90",l:"90 derniers jours"},{v:"all",l:"Toutes les années"}],def:"all",unit:"années",labelledby:"l-f-period",onChange:update});
   fillSelect($("f-acc"),"Tous les accès",[["open","Open source (toutes licences)"],["api","API ou appli (fermé)"],["closed","Non publié ou restreint"],["open-nc","Open source, non commercial"],["hosted","Appli seulement"]]);
@@ -843,11 +968,30 @@ function bindCatalogue(){
   document.querySelectorAll(".lgi").forEach(el=>{el.className="ico sm lgi";el.innerHTML=ICO[el.dataset.i]});
   document.querySelectorAll(".lgm").forEach(el=>{el.className="icos lgm";el.innerHTML=Object.entries(MOD).map(([k,l])=>`<span class="k"><span class="ico sm">${ICO[k]}</span>${l}</span>`).join(" ")});
 }
+let ORG2=new Set();
 function fillCatalogue(){
   const oc={};DATA.forEach(r=>{const o=org1(r);if(o)oc[o]=(oc[o]||0)+1});
-  fillSelect($("f-country"),"Tous les pays",[["@EU","Europe (tous pays)"]].concat(countryEntries()));$("f-country").value=state.country;if($("f-country").value!==state.country)state.country="";
-  fillSelect($("f-org"),"Tous les fournisseurs",Object.entries(oc).filter(([,n])=>n>=2).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([o,n])=>[o,o+" ("+n+")"]));$("f-org").value=state.org;if($("f-org").value!==state.org)state.org="";
-  msPeriod.setOptions(YEARS.slice().reverse().map(y=>({v:y,l:y})));
+  ORG2=new Set(Object.keys(oc).filter(o=>oc[o]>=2));
+  facets();
+}
+const ACC_OPTS=[["open","Open source (toutes licences)"],["api","API ou appli (fermé)"],["closed","Non publié ou restreint"],["open-nc","Open source, non commercial"],["hosted","Appli seulement"]];
+function facets(){
+  const rs=k=>DATA.filter(r=>passesEx(r,k)),cnt=(a,f)=>{const o={};a.forEach(r=>f(r).forEach(v=>{if(v)o[v]=(o[v]||0)+1}));return o};
+  const keep=(sel,val,first,entries)=>{if(val&&!entries.some(e=>e[0]===val))entries.unshift([val,val]);fillSelect(sel,first,entries);sel.value=val};
+  // Pays
+  let a=rs("country"),cc=cnt(a,r=>ctyOf(r)),eu=a.filter(r=>EU.has(ctyOf(r)[0])).length;
+  keep($("f-country"),state.country,"Tous les pays",(eu?[["@EU","Europe (tous pays) ("+eu+")"]]:[]).concat(Object.entries(cc).sort((x,y)=>y[1]-x[1]).map(([c,n])=>[c,cname(c)+" ("+n+")"])));
+  // Fournisseurs (ceux qui ont au moins 2 modèles dans tout le radar)
+  a=rs("org");const oc=cnt(a,r=>[org1(r)]);
+  keep($("f-org"),state.org,"Tous les fournisseurs",Object.entries(oc).filter(([o])=>ORG2.has(o)).sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])).map(([o,n])=>[o,o+" ("+n+")"]));
+  // Accès
+  a=rs("acc");keep($("f-acc"),state.acc,"Tous les accès",ACC_OPTS.map(([v,l])=>[v,l,a.filter(r=>ACC_GROUP[r[5]]===v||r[5]===v).length]).filter(x=>x[2]).map(([v,l,n])=>[v,l+" ("+n+")"]));
+  // Période
+  a=rs("period");const yc=cnt(a,r=>[r[2].slice(0,4)]);
+  msPeriod.hide=new Set(["30","90"].filter(p=>!a.some(r=>daysBetween(r[2],UPDATED)<=+p)));
+  msPeriod.setOptions(YEARS.slice().reverse().filter(y=>yc[y]||msPeriod.vals.has(y)).map(y=>({v:y,l:y+" ("+(yc[y]||0)+")",short:y})));
+  // Modalités : un bouton sans modèle disparaît
+  a=rs("mod");$("mods").querySelectorAll("[data-m]").forEach(b=>{const m=b.dataset.m;b.hidden=!!m&&m!==state.mod&&!a.some(r=>r[4].includes(m))});
 }
 /* v25 : liste B sur téléphone, tableaux sur tablette et ordinateur, pagination 20 / 30 / 50 */
 const dev=()=>innerWidth<600?"phone":innerWidth<1100?"tab":"desk";
@@ -869,11 +1013,11 @@ function item(r){const c=c1(r),o=org1(r),w=accWord(r[5]);
   <div class="drow dico">${modIcons(r,"sm")}<span class="k ka">${accIcon(r,"sm")}${w?`<span class="w">${w}</span>`:""}</span>${srcLink(r,"Source")}</div></div></article>`}
 function thead(d){const s=k=>{const on=sortK===k;return `<span class="ar" aria-hidden="true">${on?(sortDir<0?"↓":"↑"):"↕"}</span>`},cl=k=>sortK===k?' class="on"':"";
   return d==="tab"
-    ?`<tr><th><button type="button" data-k="2"${cl(2)}>Sortie ${s(2)}</button></th><th>Modèle</th><th>Pays</th><th>Modalités</th><th>Accès</th><th><button type="button" data-k="7"${cl(7)}>Param. ${s(7)}</button></th><th><span class="sr">Source</span></th></tr>`
-    :`<tr><th><button type="button" data-k="2"${cl(2)}>Sortie ${s(2)}</button></th><th>Modèle</th><th>Fournisseur</th><th>Pays</th><th>Modalités</th><th>Accès</th><th><button type="button" data-k="7"${cl(7)}>Paramètres ${s(7)}</button></th><th>Source</th></tr>`}
+    ?`<tr><th><button type="button" data-k="2"${cl(2)}>Sortie ${s(2)}</button></th><th>Modèle</th><th>Pays</th><th>Modalités</th><th>Accès</th><th><span class="sr">Source</span></th></tr>`
+    :`<tr><th><button type="button" data-k="2"${cl(2)}>Sortie ${s(2)}</button></th><th>Modèle</th><th>Fournisseur</th><th>Pays</th><th>Modalités</th><th>Accès</th><th>Source</th></tr>`}
 function trow(r,d){const c=c1(r),o=org1(r),w=accWord(r[5]);
-  if(d==="tab")return `<tr><td class="num">${fmtDate(r[2])}</td><td><span class="nm">${esc(r[0])}</span><span class="sub">${esc(o)}${nwOf(r)}</span></td><td><span role="img" aria-label="${esc(cname(c))}" title="${esc(cname(c))}">${flag(c)||"–"}</span></td><td>${modIcons(r,"sm")}</td><td>${accIcon(r,"sm")}</td><td class="num">${fmtParams(r[7])}</td><td>${srcLink(r)}</td></tr>`;
-  return `<tr><td class="num">${fmtDate(r[2])}</td><td><span class="nm">${esc(r[0])}</span>${nwOf(r)}</td><td class="c-o">${esc(o)}</td><td><span class="cty">${flag(c)}${esc(cname(c))}</span></td><td>${modIcons(r,"sm")}</td><td><span class="accw">${accIcon(r,"sm")}${w?`<span>${w}</span>`:""}</span></td><td class="num">${fmtParams(r[7])}</td><td>${srcLink(r)}</td></tr>`}
+  if(d==="tab")return `<tr><td class="num">${fmtDate(r[2])}</td><td><span class="nm">${esc(r[0])}</span><span class="sub">${esc(o)}${nwOf(r)}</span>${r[7]?`<span class="sub">${fmtParams(r[7])} de paramètres</span>`:""}</td><td><span role="img" aria-label="${esc(cname(c))}" title="${esc(cname(c))}">${flag(c)||"–"}</span></td><td>${modIcons(r,"sm")}</td><td>${accIcon(r,"sm")}</td><td>${srcLink(r)}</td></tr>`;
+  return `<tr><td class="num">${fmtDate(r[2])}</td><td><span class="nm">${esc(r[0])}</span>${nwOf(r)}${r[7]?`<span class="sub">${fmtParams(r[7])} de paramètres</span>`:""}</td><td class="c-o">${esc(o)}</td><td><span class="cty">${flag(c)}${esc(cname(c))}</span></td><td>${modIcons(r,"sm")}</td><td><span class="accw">${accIcon(r,"sm")}${w?`<span>${w}</span>`:""}</span></td><td>${srcLink(r)}</td></tr>`}
 function pagerHtml(pages,d){
   const opts=Array.from({length:pages},(_,i)=>`<option value="${i+1}"${i+1===page?" selected":""}>Page ${i+1} sur ${pages}</option>`).join("");
   const ar=(p,l,ch,dis)=>`<button class="pg-ar" type="button" data-p="${p}" aria-label="${l}" aria-disabled="${dis}">${ch}</button>`;
@@ -901,7 +1045,7 @@ function update(){
     if(sortK===7){if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1}
     return (x<y?-1:x>y?1:0)*sortDir||b[2].localeCompare(a[2])});
   $("sort-m").value=sortK+":"+sortDir;
-  renderRows();
+  renderRows();facets();
   const nf=[state.country,state.org,state.acc,state.mod].filter(Boolean).length+(msPeriod.all()?0:1);
   $("fcount").textContent=nf?" ("+nf+")":"";
   $("fapply").textContent=view.length?`Afficher ${view.length===1?"le modèle":"les "+view.length.toLocaleString("fr-FR")+" modèles"}`:"Aucun modèle : modifiez les filtres";
@@ -938,16 +1082,38 @@ function bindChart(){
   $("c-view").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;cs.view=b.dataset.v;setPressed($("c-view"),"v",cs.view);
     document.querySelectorAll("[data-for]").forEach(f=>f.hidden=f.dataset.for!==cs.view);openMenus.forEach(m=>m.close());chart()});
   $("c-gran").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;cs.gran=b.dataset.g;setPressed($("c-gran"),"g",cs.gran);chart()});
+  // Survol d'un pays (liste ou part du cercle) : sa part ressort
+  const hl=c=>{const p=$("chart").querySelector(".pie");if(!p)return;p.classList.toggle("hl",c!=null);p.querySelectorAll("path").forEach(x=>x.classList.toggle("on",x.dataset.c===c))};
+  $("chart").addEventListener("mouseover",e=>{const t=e.target.closest("[data-c]");hl(t?t.dataset.c:null)});
+  $("chart").addEventListener("mouseleave",()=>hl(null));
   let lastW=0,t;
   addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{const w=$("chart").clientWidth;if(w&&w!==lastW){lastW=w;if(DATA.length)chart()}},150)});
 }
-function fillChart(){
-  const yrs=YEARS.map(y=>({v:y,l:y}));
-  msCtYears.setOptions(yrs.slice().reverse());msCcYears.setOptions(yrs.slice().reverse());
-  msCtCountries.setOptions(countryEntries().map(([v,l])=>({v,l,short:cname(v)})));
+function fillChart(){chartFacets()}
+// v25.2 : les listes du graphique ne proposent que des choix qui donnent au moins une sortie (ex. : pas d'Inde en 1987).
+function chartFacets(){
+  const yOk=y=>y>=CHART_DEBUT;
+  if(cs.view==="time"){
+    const ys=msCtYears.all()?null:msCtYears.vals,cs_=msCtCountries.all()?null:msCtCountries.vals;
+    const yc={},cc={};
+    DATA.forEach(r=>{const y=r[2].slice(0,4),c=ctyOf(r)[0]||"";
+      if(!cs_||cs_.has(c))yc[y]=(yc[y]||0)+1;
+      if(ys?ys.has(y):yOk(y))cc[c]=(cc[c]||0)+1});
+    msCtYears.setOptions(YEARS.slice().reverse().filter(y=>yc[y]||msCtYears.vals.has(y)).map(y=>({v:y,l:y+" ("+(yc[y]||0)+")",short:y})));
+    msCtCountries.setOptions(Object.entries(cc).filter(([c])=>c).sort((x,y)=>y[1]-x[1]).map(([c,n])=>({v:c,l:cname(c)+" ("+n+")",short:cname(c)})));
+  }else{
+    const ys=msCcYears.all()?null:msCcYears.vals,qs=msCcQ.all()?null:msCcQ.vals;
+    const yc={},qc={};
+    DATA.forEach(r=>{const y=r[2].slice(0,4),q=""+qOf(r[2]);
+      if(!qs||qs.has(q))yc[y]=(yc[y]||0)+1;
+      if(ys?ys.has(y):yOk(y))qc[q]=(qc[q]||0)+1});
+    msCcYears.setOptions(YEARS.slice().reverse().filter(y=>yc[y]||msCcYears.vals.has(y)).map(y=>({v:y,l:y+" ("+(yc[y]||0)+")",short:y})));
+    msCcQ.setOptions([1,2,3,4].map(String).filter(q=>qc[q]||msCcQ.vals.has(q)).map(q=>({v:q,l:"T"+q+" ("+["janv.–mars","avr.–juin","juil.–sept.","oct.–déc."][q-1]+")",short:"T"+q})));
+  }
 }
 const chartW=()=>Math.max(280,$("chart").clientWidth||900);
-function chart(){cs.view==="time"?chartTime():chartCountry()}
+function chart(){chartFacets();$("legend").hidden=cs.view!=="time";cs.view==="time"?chartTime():chartCountry()}
+// v25.2 : barres horizontales, période la plus récente en haut, sans défilement de côté.
 function chartTime(){
   const ey=+UPDATED.slice(0,4),em=+UPDATED.slice(5,7);
   const years=msCtYears.all()?YEARS.filter(y=>y>=CHART_DEBUT).map(Number):[...msCtYears.vals].map(Number).sort((a,b)=>a-b);
@@ -960,104 +1126,119 @@ function chartTime(){
   const B=Object.fromEntries(keys.map(k=>[k,{us:0,cn:0,eu:0,other:0}]));
   const key=d=>{const y=d.slice(0,4),m=+d.slice(5,7);return cs.gran==="y"?y:cs.gran==="s"?y+"-S"+(m<=6?1:2):y+"-T"+qOf(d)};
   let n=0;
-  DATA.forEach(r=>{const b=B[key(r[2])];if(!b)return;const cs_=ctyOf(r);let c=cs_[0];
-    if(ctySet){c=cs_.find(x=>ctySet.has(x));if(!c)return}
+  DATA.forEach(r=>{const b=B[key(r[2])];if(!b)return;const c=ctyOf(r)[0];
+    if(ctySet&&!ctySet.has(c))return;
     b[groupOf(c)]++;n++});
+  keys.reverse();
   const tot=k=>Object.values(B[k]).reduce((a,b)=>a+b,0);
   const max=Math.max(1,...keys.map(tot));
-  const step=max>80?20:max>40?10:max>16?5:max>6?2:1;const top=Math.ceil(max*1.08/step)*step;
-  const cw=chartW(),L=32,R=8,T=22,Bm=28,minBw=24;
-  const W=Math.max(cw,L+R+keys.length*minBw),H=cw<600?220:180,pw=W-L-R,ph=H-T-Bm,bw=pw/Math.max(keys.length,1);
-  const fs=bw<28?10:11;
-  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Nombre de sorties par période">`;
-  for(let v=0;v<=top;v+=step){const y=T+ph-v/top*ph;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--c-line)"/><text x="${L-6}" y="${y+3.5}" text-anchor="end">${v}</text>`}
-  keys.forEach((k,i)=>{let y=T+ph;const x=L+i*bw+bw*.14,w=bw*.72;
-    ["us","cn","eu","other"].forEach(g=>{const c=B[k][g];if(!c)return;const h=c/top*ph;y-=h;s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="var(${GROUP_COLOR[g]})" stroke="var(--carte)" stroke-width="1"><title>${k.replace("-"," ")} · ${GROUP_NAME[g]} : ${c} sortie${c>1?"s":""}</title></rect>`});
-    const t=tot(k);s+=`<text class="v" x="${(x+w/2).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" style="font-size:${fs}px">${t}</text>`;
-    const first=cs.gran==="y"||k.endsWith("-S1")||k.endsWith("-T1")||i===0||keys[i-1].slice(0,4)!==k.slice(0,4);
-    if(cs.gran==="y")s+=`<text x="${(x+w/2).toFixed(1)}" y="${H-9}" text-anchor="middle">${k}</text>`;
-    else if(first){s+=`<text x="${(L+i*bw+2).toFixed(1)}" y="${H-9}">${k.slice(0,4)}</text>`;if(i>0)s+=`<line x1="${(L+i*bw).toFixed(1)}" x2="${(L+i*bw).toFixed(1)}" y1="${T+ph}" y2="${T+ph+6}" stroke="var(--menthe)"/>`}});
+  const cw=chartW(),narrow=cw<520,rowH=narrow?24:22,bh=narrow?15:14,Ly=cs.gran==="y"?0:(narrow?40:46),Lp=cs.gran==="y"?(narrow?42:48):30,L=Ly+Lp+8,R=34,T=4,Bm=22;
+  const step=max>200?50:max>80?20:max>40?10:max>16?5:max>6?2:1,top=Math.ceil(max/step)*step;
+  const H=T+keys.length*rowH+Bm,pw=cw-L-R;
+  let s=`<svg width="${cw}" height="${H}" viewBox="0 0 ${cw} ${H}" role="img" aria-label="Nombre de sorties par période, de la plus récente à la plus ancienne">`;
+  const nt=Math.min(top/step,narrow?4:8),st=top/nt;
+  for(let i=0;i<=nt;i++){const v=Math.round(i*st),x=L+v/top*pw;s+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${T+keys.length*rowH}" stroke="var(--c-line)"/><text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${v}</text>`}
+  keys.forEach((k,i)=>{const y0=T+i*rowH,yb=y0+(rowH-bh)/2,yt=y0+rowH/2+4;
+    const yr=k.slice(0,4),per=cs.gran==="y"?yr:k.slice(5),firstOfYear=i===0||keys[i-1].slice(0,4)!==yr;
+    if(cs.gran!=="y"&&firstOfYear){s+=`<text class="yr" x="0" y="${yt}">${yr}</text>`;if(i>0)s+=`<line x1="0" x2="${cw-R}" y1="${y0}" y2="${y0}" stroke="var(--c-line)"/>`}
+    s+=`<text x="${Ly+Lp}" y="${yt}" text-anchor="end">${per}</text>`;
+    let x=L;const label=cs.gran==="y"?yr:per.replace("T","T")+" "+yr;
+    ["us","cn","eu","other"].forEach(g=>{const c=B[k][g];if(!c)return;const w=c/top*pw;s+=`<rect x="${x.toFixed(1)}" y="${yb}" width="${w.toFixed(1)}" height="${bh}" fill="var(${GROUP_COLOR[g]})" stroke="var(--carte)" stroke-width="1"><title>${label} · ${GROUP_NAME[g]} : ${c} sortie${c>1?"s":""}</title></rect>`;x+=w});
+    s+=`<text class="v" x="${(x+5).toFixed(1)}" y="${yt}">${tot(k)}</text>`});
   s+="</svg>";
-  const el=$("chart");el.innerHTML=s;
-  const scrolls=W>cw+2;$("swipe").hidden=!scrolls;if(scrolls)el.scrollLeft=el.scrollWidth;
+  const el=$("chart");el.innerHTML=s;$("swipe").hidden=true;
   const unit={y:"année",s:"semestre",q:"trimestre"}[cs.gran];
-  $("chart-note").textContent=`Une barre par ${unit}, couleur selon le pays du fournisseur. La période la plus récente est en cours. ${n} modèles affichés.`;
+  $("chart-note").textContent=`Une barre par ${unit}, la plus récente en haut (encore en cours), couleur selon le pays du fournisseur. ${n.toLocaleString("fr-FR")} modèles affichés.`;
 }
+// v25.2 : diagramme circulaire, tous les pays listés, regroupés comme les couleurs (États-Unis, Chine, Europe, autres).
 function chartCountry(){
   const ys=msCcYears.all()?new Set(YEARS.filter(y=>y>=CHART_DEBUT)):msCcYears.vals,qs=msCcQ.all()?null:msCcQ.vals;
-  const rows=DATA.filter(r=>(!ys||ys.has(r[2].slice(0,4)))&&(!qs||qs.has(""+qOf(r[2]))));
+  const rows=DATA.filter(r=>ys.has(r[2].slice(0,4))&&(!qs||qs.has(""+qOf(r[2]))));
   const C={};rows.forEach(r=>{const c=ctyOf(r)[0]||"";C[c]=(C[c]||0)+1});
-  const list=Object.entries(C).sort((a,b)=>b[1]-a[1]);
-  const shownList=list.slice(0,12);const rest=list.slice(12).reduce((a,[,n])=>a+n,0);
-  if(rest)shownList.push(["__rest",rest]);
-  const W=chartW(),narrow=W<520,rowH=28,L=narrow?104:160,R=44,T=4,H=T+shownList.length*rowH+6;
-  const max=Math.max(1,...shownList.map(x=>x[1]));
-  let s=`<svg width="${W}" height="${Math.max(H,40)}" viewBox="0 0 ${W} ${Math.max(H,40)}" role="img" aria-label="Nombre de sorties par pays">`;
-  if(!shownList.length)s+=`<text class="lbl" x="${W/2}" y="24" text-anchor="middle">Aucune sortie sur cette période.</text>`;
-  shownList.forEach(([c,n],i)=>{const y=T+i*rowH;const w=Math.max((n/max)*(W-L-R),2);
-    const label=c==="__rest"?`${list.length-12} autres pays`:(narrow&&SHORT[c])||cname(c);
-    const col=c==="__rest"?"--other":GROUP_COLOR[groupOf(c)];
-    const edge="";
-    s+=`<text class="lbl" x="${L-10}" y="${y+18}" text-anchor="end">${esc(label)}</text><rect x="${L}" y="${y+6}" width="${w.toFixed(1)}" height="${rowH-11}" rx="${4}" fill="var(${col})"${edge}/><text class="v" x="${(L+w+6).toFixed(1)}" y="${y+18}">${n}</text>`});
-  s+="</svg>";
-  $("chart").innerHTML=s;$("swipe").hidden=true;
+  const N=rows.length,pc=v=>{const p=v/N*100;return p<1?"< 1 %":Math.round(p)+" %"};
+  const G=["us","cn","eu","other"].map(g=>({g,list:Object.entries(C).filter(([c])=>groupOf(c)===g).sort((a,b)=>b[1]-a[1]||cname(a[0]).localeCompare(cname(b[0])))})).filter(x=>x.list.length);
+  G.forEach(x=>x.n=x.list.reduce((a,[,v])=>a+v,0));
+  const el=$("chart");$("swipe").hidden=true;
+  if(!N){el.innerHTML='<p class="note">Aucune sortie sur cette période.</p>';$("chart-note").textContent="";return}
+  const S=chartW()<520?200:220,r0=S/2,r1=r0*.58,cx=r0,cy=r0;
+  let a0=-Math.PI/2,sv=`<svg class="pie-svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}" role="img" aria-label="Répartition des sorties par pays">`;
+  const pt=(r,a)=>(cx+r*Math.cos(a)).toFixed(2)+" "+(cy+r*Math.sin(a)).toFixed(2);
+  G.forEach(x=>x.list.forEach(([c,v])=>{const a1=a0+v/N*2*Math.PI,big=a1-a0>Math.PI?1:0;
+    const d=v===N?`M${pt(r0,-Math.PI/2)}A${r0} ${r0} 0 1 1 ${pt(r0,Math.PI*1.5-.0001)}L${pt(r1,Math.PI*1.5-.0001)}A${r1} ${r1} 0 1 0 ${pt(r1,-Math.PI/2)}Z`
+      :`M${pt(r0,a0)}A${r0} ${r0} 0 ${big} 1 ${pt(r0,a1)}L${pt(r1,a1)}A${r1} ${r1} 0 ${big} 0 ${pt(r1,a0)}Z`;
+    sv+=`<path d="${d}" data-c="${esc(c)}" fill="var(${GROUP_COLOR[x.g]})" stroke="var(--carte)" stroke-width="1.2"><title>${esc(cname(c))} : ${v} sortie${v>1?"s":""} (${pc(v)})</title></path>`;a0=a1}));
+  sv+=`<text class="pie-n" x="${cx}" y="${cy+4}" text-anchor="middle">${N.toLocaleString("fr-FR")}</text><text class="pie-l" x="${cx}" y="${cy+22}" text-anchor="middle">sorties</text></svg>`;
+  const li=([c,v])=>`<li data-c="${esc(c)}"><span class="pn">${flag(c)}${esc(cname(c))}</span><span class="pv">${v}</span><span class="pp">${pc(v)}</span></li>`;
+  const leg=G.map(x=>`<div class="pg"><h3><i style="background:var(${GROUP_COLOR[x.g]})"></i>${GROUP_NAME[x.g]}<span class="pv">${x.n}</span><span class="pp">${pc(x.n)}</span></h3>${x.g==="us"||x.g==="cn"?"":`<ul>${x.list.map(li).join("")}</ul>`}</div>`).join("");
+  el.innerHTML=`<div class="pie">${sv}<div class="pie-leg">${leg}</div></div>`;
   const yTxt=msCcYears.all()?"depuis "+CHART_DEBUT:[...ys].sort().join(", ");const qTxt=qs?" · trimestres "+[...qs].sort().map(q=>"T"+q).join(", "):"";
-  $("chart-note").textContent=`${rows.length} sorties (${yTxt}${qTxt}), classées par pays du premier fournisseur.`;
+  $("chart-note").textContent=`${N.toLocaleString("fr-FR")} sorties (${yTxt}${qTxt}) dans ${Object.keys(C).filter(Boolean).length} pays, selon le pays du fournisseur principal.`;
 }
-
-/* ---------- Quel modèle pour quel usage (v17) ---------- */
+/* ---------- Quel modèle choisir pour chaque usage (v25.2) : 6 catégories en une colonne, 1 à 3 classements Arena chacune, top 3 par classement ---------- */
 (function(){
   const nb=(v,d)=>v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
-  const eur=(usd,t)=>{const v=usd/t;return nb(v,v<0.1?3:2)+"\u00a0€"};
+  const eur=(usd,t)=>{const v=usd/t;return nb(v,v<0.1?3:2)+" €"};
+  const svg=p=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICU={documents:svg('<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 9h1M9 13h6M9 17h6"/>'),
+    recherche:svg('<path d="M21 12a9 9 0 1 0-9 9"/><path d="M3.6 9h16.8M3.6 15h7.9"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 2.5 8.4"/><circle cx="18" cy="18" r="3"/><path d="M20.2 20.2L22 22"/>')};
+  const CAT={texte:{l:"Texte",i:ICO.T},images:{l:"Images",i:ICO.I},video:{l:"Vidéo",i:ICO.V},code:{l:"Code",i:ICO.C},documents:{l:"Documents",i:ICU.documents},recherche:{l:"Recherche",i:ICU.recherche}};
   const lab={};
   Promise.all([fetch("classements.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null),fetch("prix.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)]).catch(()=>[null,null]).then(([C,P])=>{
     if(!C||!C.usages||!C.usages.length)return;
-    const sec=$("usage-sec"),tabs=$("utabs"),T=P&&P.taux?P.taux.eur_usd:null,auj=new Date().toISOString().slice(0,10);
+    const T=P&&P.taux?P.taux.eur_usd:null,auj=new Date().toISOString().slice(0,10);
     Object.assign(lab,(P&&P.labos)||{});
+    const L=m=>esc(lab[m.labo]||m.labo);
+    const U=C.usages.map(u=>Object.assign({groupe:u.id},u));
+    const groupes=[...new Set(U.map(u=>u.groupe))].map(g=>({id:g,cl:U.filter(u=>u.groupe===g)}));
     const prix=m=>{
       const v=P&&P.api&&P.api[m.nom];
       const ac=P&&P.a_confirmer&&P.a_confirmer[m.nom];
-      if(!v||!T)return `<span class="px na">${esc(ac&&ac.affiche||"Prix pas encore vérifié par le radar")}</span>`;
+      if(!v||!T)return `<span class="px na">${esc(ac&&ac.affiche||"Prix pas encore vérifié par le radar").replace(/ ([:;?!])/g,"\u00a0$1")}</span>`;
       let a=v,promo="";
-      if(v.jusqu_au&&v.jusqu_au<auj){
-        if(!v.apres)return `<span class="px na">Prix en cours de vérification</span>`;
-        a=v.apres;
-      }else if(v.jusqu_au){
-        promo=`<span class="promo">${esc(v.note||"Prix temporaire")} jusqu'au ${fmtDate(v.jusqu_au).slice(0,5)}`+(v.apres?`, puis ${eur(v.apres.entree,T)} / ${eur(v.apres.sortie,T)}`:"")+`</span>`;
-      }
-      if(v.unite==="mtok")return `<span class="px"><span>Envoi <b>${eur(a.entree,T)}</b></span><span>Réponse <b>${eur(a.sortie,T)}</b></span></span>`+promo;
-      if(v.unite==="seconde")return `<span class="px"><b>${eur(a.prix,T)}</b> <span class="og">par seconde de ${esc(v.precision||"vidéo")}</span></span>`+promo;
+      if(v.jusqu_au&&v.jusqu_au<auj){if(!v.apres)return `<span class="px na">Prix en cours de vérification</span>`;a=v.apres}
+      else if(v.jusqu_au)promo=`<span class="promo">${esc(v.note||"Prix temporaire")} jusqu'au ${fmtDate(v.jusqu_au).slice(0,5)}`+(v.apres?`, puis ${eur(v.apres.entree,T)} / ${eur(v.apres.sortie,T)}`:"")+`</span>`;
+      if(v.unite==="mtok")return `<span class="px"><span>Envoi <b>${eur(a.entree,T)}</b></span><span>Réponse <b>${eur(a.sortie,T)}</b></span>${promo}</span>`;
+      if(v.unite==="seconde")return `<span class="px"><span><b>${eur(a.prix,T)}</b> par seconde de ${esc(v.precision||"vidéo")}</span>${promo}</span>`;
       return "";
     };
-    function show(i,focus){
-      const u=C.usages[i];
-      [...tabs.children].forEach((b,j)=>{b.setAttribute("aria-selected",j===i);b.tabIndex=j===i?0:-1});
-      if(focus)tabs.children[i].focus();
-      $("upanel").setAttribute("aria-labelledby","ut-"+u.id);
-      $("udesc").textContent=u.description;
-      const age=C.maj?daysBetween(u.date_arena,C.maj):0;
-      $("uarena").textContent=age>21?`Arena n'a pas mis à jour ce classement depuis le ${fmtDate(u.date_arena)}.`:`Classement publié par Arena le ${fmtDate(u.date_arena)}.`;
-      $("uarena").classList.toggle("old",age>21);
-      $("urank").innerHTML=u.modeles.map(m=>`<li><span class="rg" aria-hidden="true">${m.rang}</span><span class="ubody"><span class="nm">${esc(m.nom)}</span><span class="og">${esc(lab[m.labo]||m.labo)}</span>${prix(m)}</span></li>`).join("");
-      const mt=u.modeles.some(m=>P&&P.api&&P.api[m.nom]&&P.api[m.nom].unite==="mtok");
-      $("uunit").textContent=mt&&T?" Prix des API en euros HT, par million de tokens (envoi / réponse).":"";
-      const labs=[...new Set(u.modeles.map(m=>lab[m.labo]||m.labo))];
-      const subs=(P&&P.abonnements||[]).filter(a=>labs.includes(a.labo));
-      $("usubs").hidden=!subs.length;
-      $("usubs").innerHTML=subs.length?`<h3>Sans coder, avec un abonnement</h3><ul>${[...new Set(subs.map(x=>x.labo))].map(l=>`<li><span class="ulab">${esc(l)}</span>${subs.filter(x=>x.labo===l).map(x=>`<a href="${esc(x.lien)}" target="_blank" rel="noopener">${esc(x.offre)} <b>${x.des?"dès ":""}${nb(x.prix,x.prix%1?2:0)}\u00a0€/mois</b></a>`).join("")}</li>`).join("")}</ul><p class="note">Prix affichés en France par chaque labo. Les modèles inclus varient selon l'offre.</p>`:"";
+    const releve=u=>{const age=C.maj?daysBetween(u.date_arena,C.maj):0;
+      return `<p class="note uarena${age>21?" old":""}">Relevé Arena du ${fmtDate(u.date_arena)}${age>21?" (pas encore mis à jour par Arena)":""}${u.nb_modeles?` · ${nb(u.nb_modeles,0)} modèles classés`:""}</p>`};
+    const top=u=>{const mt=u.modeles.some(m=>P&&P.api&&P.api[m.nom]&&P.api[m.nom].unite==="mtok");
+      return `<p class="udesc">${esc(u.description)}</p><ol class="ur5">${u.modeles.map(m=>`<li><span class="rg" aria-hidden="true">${m.rang}</span><span class="ubody"><span class="nm">${esc(m.nom)}</span><span class="og">${L(m)}${m.votes?` · ${nb(m.votes,0)} duels`:""}</span></span>${prix(m)}</li>`).join("")}</ol>`+releve(u)+(mt&&T?'<p class="note uunit">Prix des API en euros HT, par million de tokens (envoi / réponse).</p>':"")};
+    function abos(g){
+      const labs=[...new Set(g.cl.flatMap(u=>u.modeles.map(m=>lab[m.labo]||m.labo)))];
+      const ab=(P&&P.abonnements||[]).filter(a=>labs.includes(a.labo));
+      return ab.length?`<div class="usubs"><h3>Sans coder, avec un abonnement</h3><ul>${[...new Set(ab.map(x=>x.labo))].map(l=>`<li><span class="ulab">${esc(l)}</span>${ab.filter(x=>x.labo===l).map(x=>`<a href="${esc(x.lien)}" target="_blank" rel="noopener">${esc(x.offre)} <b>${x.des?"dès ":""}${nb(x.prix,x.prix%1?2:0)}\u00a0€/mois</b></a>`).join("")}</li>`).join("")}</ul><p class="note">Prix affichés en France par chaque labo. Les modèles inclus varient selon l'offre.</p></div>`:"";
     }
-    tabs.innerHTML=C.usages.map((u,i)=>`<button type="button" role="tab" id="ut-${u.id}" aria-controls="upanel" aria-selected="false" tabindex="-1">${esc(u.label)}</button>`).join("");
-    [...tabs.children].forEach((b,i)=>b.addEventListener("click",()=>show(i)));
-    tabs.addEventListener("keydown",e=>{
-      const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
-      const cur=[...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");
-      if(k){e.preventDefault();show((cur+k+C.usages.length)%C.usages.length,true)}
-      else if(e.key==="Home"){e.preventDefault();show(0,true)}else if(e.key==="End"){e.preventDefault();show(C.usages.length-1,true)}
-    });
-    $("unote").textContent=(T?`Prix des API hors taxes, convertis du dollar au taux de la BCE du ${fmtDate(P.taux.date)} (1 € = ${nb(T,4)} $). Un million de tokens représente environ 1 000 pages de texte. `:"")+"Quelques points d'écart au classement signifient une quasi-égalité.";
+    function panel(g){
+      const labs=[...new Set(g.cl.flatMap(u=>u.modeles.map(m=>lab[m.labo]||m.labo)))];
+      const ab=(P&&P.abonnements||[]).filter(a=>labs.includes(a.labo));
+      return (g.cl.length>1?`<div class="useg" role="group" aria-label="Classements : ${esc(CAT[g.id]?CAT[g.id].l:g.id)}">${g.cl.map((x,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===0}">${esc(x.label)}</button>`).join("")}</div>`:"")
+        +`<div class="usb" aria-live="polite">${top(g.cl[0])}</div>`
+        +(ab.length?`<div class="usubs"><h3>Sans coder, avec un abonnement</h3><ul>${[...new Set(ab.map(x=>x.labo))].map(l=>`<li><span class="ulab">${esc(l)}</span>${ab.filter(x=>x.labo===l).map(x=>`<a href="${esc(x.lien)}" target="_blank" rel="noopener">${esc(x.offre)} <b>${x.des?"dès ":""}${nb(x.prix,x.prix%1?2:0)} €/mois</b></a>`).join("")}</li>`).join("")}</ul><p class="note">Prix affichés en France par chaque labo. Les modèles inclus varient selon l'offre.</p></div>`:"");
+    }
+    // v25.2 : colonne des catégories à gauche (fixe), contenu de la catégorie choisie à droite.
+    const box=$("ucats");
+    box.innerHTML=`<div class="ulist" role="tablist" aria-orientation="vertical" aria-label="Catégories d'usage">${groupes.map((g,k)=>{const c=CAT[g.id]||{l:g.cl[0].label,i:ICO.T},m=g.cl[0].modeles[0];
+      return `<button type="button" class="uch" role="tab" id="uch-${esc(g.id)}" aria-selected="${k===0}" aria-controls="ucp" tabindex="${k===0?0:-1}"><span class="ico">${c.i}</span><span class="txt"><span class="ul">${esc(c.l)}</span><span class="u1">N°1 : ${esc(m.nom)}</span></span></button>`}).join("")}</div><div class="ucp" id="ucp" role="tabpanel" tabindex="0"></div><div class="uabos" id="uabos"></div>`;
+    const tabs=[...box.querySelectorAll(".uch")],pan=$("ucp");
+    function ouvrir(k,focus){
+      tabs.forEach((t,j)=>{t.setAttribute("aria-selected",j===k);t.tabIndex=j===k?0:-1});
+      pan.setAttribute("aria-labelledby",tabs[k].id);pan.innerHTML=panel(groupes[k]);$("uabos").innerHTML=abos(groupes[k]);
+      if(focus)tabs[k].focus();
+      // Sur téléphone, si le haut du contenu est hors de l'écran, on y revient.
+      const r=box.getBoundingClientRect();if(r.top<0)box.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    }
+    box.addEventListener("click",e=>{
+      const h=e.target.closest(".uch");if(h){ouvrir(tabs.indexOf(h));return}
+      const b=e.target.closest(".useg button");if(b){const g=groupes[tabs.findIndex(t=>t.getAttribute("aria-selected")==="true")];
+        b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));pan.querySelector(".usb").innerHTML=top(g.cl[+b.dataset.s])}});
+    box.querySelector(".ulist").addEventListener("keydown",e=>{const k=tabs.indexOf(document.activeElement);if(k<0)return;
+      const n={ArrowDown:k+1,ArrowUp:k-1,ArrowRight:k+1,ArrowLeft:k-1,Home:0,End:tabs.length-1}[e.key];if(n==null)return;e.preventDefault();ouvrir((n+tabs.length)%tabs.length,true)});
+    $("unote").textContent=(T?`Prix des API hors taxes, convertis du dollar au taux de la BCE du ${fmtDate(P.taux.date)} (1 € = ${nb(T,4)} $). Un million de tokens représente environ 1 000 pages de texte. `:"")+"Duels : nombre de comparaisons à l'aveugle où le modèle a été jugé, gagnées ou perdues. Plus il y en a, plus sa place est fiable.";
     $("usage-date").textContent=C.maj?"Vérifié le "+fmtDate(C.maj):"";
-    sec.hidden=false;
-    show(0);
+    $("usage-sec").hidden=false;
+    ouvrir(0,false);
   });
 })();
 /* ---------- Publications (one snapshot per Friday) ---------- */
@@ -1117,6 +1298,7 @@ const NAV=(()=>{
   const lireVue=()=>{const v=new URLSearchParams(location.search).get("vue");return VUES.includes(v)?v:"accueil"};
   function appliquer(){
     document.documentElement.classList.toggle("vues",N.vues());
+    document.documentElement.style.setProperty("--navh",(innerWidth>=600?$("tabnav").offsetHeight:0)+"px");
     document.querySelectorAll("[data-vue]").forEach(e=>e.classList.toggle("v-on",e.dataset.vue.split(" ").includes(N.vue)));
     document.querySelectorAll("#tabnav [data-go]").forEach(b=>b.dataset.go===N.vue?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
     if(N.vue==="methode")meth.open=true;
@@ -1145,12 +1327,11 @@ const NAV=(()=>{
     const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return}
     const h=e.target.closest("[data-how]");if(h){versMethode(+h.dataset.how,h.dataset.from);return}
     const k=e.target.closest(".kpi[data-kf]");if(k){filtreKpi(k.dataset.kf);return}
-    if(e.target.closest(".cta")){e.preventDefault();go("sorties");return}
-    if(e.target.closest("#xtog")){e.preventDefault();versMethode(0,"accueil")}});
+  });
   document.addEventListener("keydown",e=>{const k=e.target.closest&&e.target.closest(".kpi[data-kf]");if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();filtreKpi(k.dataset.kf)}});
   addEventListener("popstate",()=>{const v=lireVue(),y=N.y;N.y=null;if(v!==N.vue)go(v,{push:false,defiler:y==null});if(y!=null)scrollTo(0,y)});
   addEventListener("hashchange",()=>{if(location.hash==="#methode")versMethode(0,N.vue==="methode"?"accueil":N.vue)});
-  let modeAvant=N.vues();addEventListener("resize",()=>{if(N.vues()!==modeAvant){modeAvant=N.vues();appliquer()}});
+  let modeAvant=N.vues();addEventListener("resize",()=>{document.documentElement.style.setProperty("--navh",(innerWidth>=600?$("tabnav").offsetHeight:0)+"px");if(N.vues()!==modeAvant){modeAvant=N.vues();appliquer()}});
   addEventListener("focusin",e=>{if(innerWidth<600&&e.target.matches("input,select"))document.documentElement.classList.add("clavier")});
   addEventListener("focusout",()=>document.documentElement.classList.remove("clavier"));
   // Pastille de l'onglet Sorties et textes du bloc « Aussi dans le radar », suivis à chaque publication affichée

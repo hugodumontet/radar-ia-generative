@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10",
+ "maj": "2026-12-16",
  "source": {
   "nom": "Arena (LMArena)",
   "licence": "CC BY 4.0",
@@ -8,10 +8,52 @@
  },
  "usages": [
   {
+   "id": "texte",
+   "groupe": "texte",
+   "label": "Texte",
+   "description": "Rédiger, reformuler, répondre à des questions : tous usages confondus.",
+   "date_arena": "2026-12-15",
+   "nb_modeles": 430,
+   "modeles": [
+    {
+     "rang": 1,
+     "nom": "GPT-6.3 Astra",
+     "reglage": "GPT-6.3 Astra (Max)",
+     "labo": "openai",
+     "score": 1546,
+     "marge": 15,
+     "votes": 2096,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 2,
+     "nom": "Gemini 4 Carbon",
+     "reglage": "Gemini 4 Carbon (High)",
+     "labo": "google",
+     "score": 1538,
+     "marge": 7,
+     "votes": 11605,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 3,
+     "nom": "Claude Opus 5.5",
+     "reglage": "Claude Opus 5.5 (High)",
+     "labo": "anthropic",
+     "score": 1511,
+     "marge": 5,
+     "votes": 24035,
+     "licence": "Proprietary"
+    }
+   ]
+  },
+  {
    "id": "images",
-   "label": "Images",
-   "description": "Créer une image à partir d'un texte (visuels, illustrations, publicités).",
+   "groupe": "images",
+   "label": "Créer une image",
+   "description": "Créer une image à partir d'un texte : visuels, produits, illustrations.",
    "date_arena": "2026-12-08",
+   "nb_modeles": 89,
    "modeles": [
     {
      "rang": 1,
@@ -25,36 +67,6 @@
     },
     {
      "rang": 2,
-     "nom": "GPT-Image-2.6 Sunburst",
-     "reglage": "GPT-Image-2.6 Sunburst (Medium)",
-     "labo": "openai",
-     "score": 1415,
-     "marge": 6,
-     "votes": 23370,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 3,
-     "nom": "GPT-Image-2.5 Flare",
-     "reglage": "",
-     "labo": "openai",
-     "score": 1399,
-     "marge": 4,
-     "votes": 91690,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 4,
-     "nom": "GPT-Image-2",
-     "reglage": "GPT-Image-2 (Medium)",
-     "labo": "openai",
-     "score": 1381,
-     "marge": 4,
-     "votes": 122180,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 5,
      "nom": "MAI-Image-2.7",
      "reglage": "",
      "labo": "microsoft-ai",
@@ -62,14 +74,66 @@
      "marge": 10,
      "votes": 4680,
      "licence": "Proprietary"
+    },
+    {
+     "rang": 3,
+     "nom": "Gemini Nano Banana 3",
+     "reglage": "",
+     "labo": "google",
+     "score": 1356,
+     "marge": 13,
+     "votes": 2341,
+     "licence": "Proprietary"
+    }
+   ]
+  },
+  {
+   "id": "retouche",
+   "groupe": "images",
+   "label": "Retouche d'image",
+   "description": "Modifier une image existante à partir d'une consigne.",
+   "date_arena": "2026-12-08",
+   "nb_modeles": 66,
+   "modeles": [
+    {
+     "rang": 1,
+     "nom": "GPT-Image-2.5 Sunburst",
+     "reglage": "",
+     "labo": "openai",
+     "score": 1518,
+     "marge": 4,
+     "votes": 193821,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 2,
+     "nom": "Gemini Nano Banana 3",
+     "reglage": "",
+     "labo": "google",
+     "score": 1480,
+     "marge": 10,
+     "votes": 3471,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 3,
+     "nom": "MAI-Image-2.7",
+     "reglage": "",
+     "labo": "microsoft-ai",
+     "score": 1474,
+     "marge": 6,
+     "votes": 29775,
+     "licence": "Proprietary"
     }
    ]
   },
   {
    "id": "video",
-   "label": "Vidéo",
+   "groupe": "video",
+   "label": "Depuis un texte",
    "description": "Créer une courte vidéo à partir d'un texte.",
    "date_arena": "2026-11-30",
+   "nb_modeles": 51,
    "modeles": [
     {
      "rang": 1,
@@ -83,26 +147,6 @@
     },
     {
      "rang": 2,
-     "nom": "Gemini Omni 1.1 Flash",
-     "reglage": "",
-     "labo": "google",
-     "score": 1514,
-     "marge": 15,
-     "votes": 1786,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 3,
-     "nom": "Gemini Omni Flash",
-     "reglage": "gemini-omni-flash",
-     "labo": "google",
-     "score": 1511,
-     "marge": 8,
-     "votes": 57873,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 4,
      "nom": "Kling 4.0",
      "reglage": "kling-4.0-20261103",
      "labo": "kling",
@@ -112,7 +156,7 @@
      "licence": "Proprietary"
     },
     {
-     "rang": 5,
+     "rang": 3,
      "nom": "Grok Imagine Video 1.5",
      "reglage": "",
      "labo": "xai",
@@ -124,19 +168,101 @@
    ]
   },
   {
-   "id": "sites",
-   "label": "Sites web",
-   "description": "Créer une page ou un site web complet à partir d'une demande.",
-   "date_arena": "2026-12-08",
+   "id": "animer",
+   "groupe": "video",
+   "label": "Animer une image",
+   "description": "Transformer une image fixe en vidéo.",
+   "date_arena": "2026-11-30",
+   "nb_modeles": 51,
    "modeles": [
     {
      "rang": 1,
-     "nom": "Claude Fable 5.2",
-     "reglage": "Claude Fable 5.2 (xHigh)",
-     "labo": "anthropic",
-     "score": 1817,
-     "marge": 13,
-     "votes": 2856,
+     "nom": "Gemini Omni 1.2 Flash",
+     "reglage": "",
+     "labo": "google",
+     "score": 1510,
+     "marge": 6,
+     "votes": 69629,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 2,
+     "nom": "Kling 4.0",
+     "reglage": "kling-4.0-20261103",
+     "labo": "kling",
+     "score": 1498,
+     "marge": 20,
+     "votes": 1380,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 3,
+     "nom": "MiniMax H3",
+     "reglage": "",
+     "labo": "minimax",
+     "score": 1495,
+     "marge": 5,
+     "votes": 152480,
+     "licence": "minimax-h3-community-license-agreement"
+    }
+   ]
+  },
+  {
+   "id": "montage",
+   "groupe": "video",
+   "label": "Montage vidéo",
+   "description": "Modifier une vidéo existante à partir d'une consigne.",
+   "date_arena": "2026-11-10",
+   "nb_modeles": 12,
+   "modeles": [
+    {
+     "rang": 1,
+     "nom": "Wan 3.0",
+     "reglage": "",
+     "labo": "alibaba",
+     "score": 1424,
+     "marge": 14,
+     "votes": 2062,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 2,
+     "nom": "Dreamina Seedance 2.5",
+     "reglage": "Dreamina Seedance 2.5 (720p)",
+     "labo": "bytedance",
+     "score": 1419,
+     "marge": 12,
+     "votes": 5227,
+     "licence": "Proprietary"
+    },
+    {
+     "rang": 3,
+     "nom": "Gemini Omni 1.2 Flash",
+     "reglage": "",
+     "labo": "google",
+     "score": 1396,
+     "marge": 16,
+     "votes": 1167,
+     "licence": "Proprietary"
+    }
+   ]
+  },
+  {
+   "id": "sites",
+   "groupe": "code",
+   "label": "Code",
+   "description": "Créer un site ou une appli web complète à partir d'une demande.",
+   "date_arena": "2026-12-15",
+   "nb_modeles": 171,
+   "modeles": [
+    {
+     "rang": 1,
+     "nom": "GPT-6.3 Astra",
+     "reglage": "GPT-6.3 Astra (Max)",
+     "labo": "openai",
+     "score": 1949,
+     "marge": 21,
+     "votes": 1727,
      "licence": "Proprietary"
     },
     {
@@ -144,106 +270,70 @@
      "nom": "Claude Opus 5.5",
      "reglage": "Claude Opus 5.5 (Max)",
      "labo": "anthropic",
-     "score": 1817,
+     "score": 1818,
      "marge": 10,
-     "votes": 5914,
+     "votes": 6333,
      "licence": "Proprietary"
     },
     {
      "rang": 3,
-     "nom": "Claude Sonnet 5.5",
-     "reglage": "Claude Sonnet 5.5 (xHigh)",
-     "labo": "anthropic",
-     "score": 1772,
-     "marge": 9,
-     "votes": 7945,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 4,
-     "nom": "GPT-6.2 Astra",
-     "reglage": "GPT-6.2 Astra (Max)",
-     "labo": "openai",
-     "score": 1769,
-     "marge": 12,
-     "votes": 3447,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 5,
-     "nom": "GPT-6 Astra",
-     "reglage": "GPT-6 Astra (Max)",
-     "labo": "openai",
-     "score": 1764,
-     "marge": 8,
-     "votes": 10559,
+     "nom": "Gemini 4 Carbon",
+     "reglage": "Gemini 4 Carbon (High)",
+     "labo": "google",
+     "score": 1758,
+     "marge": 10,
+     "votes": 4819,
      "licence": "Proprietary"
     }
    ]
   },
   {
-   "id": "code",
-   "label": "Code",
-   "description": "Écrire, corriger et expliquer du code (scripts, automatisations).",
-   "date_arena": "2026-11-22",
+   "id": "documents",
+   "groupe": "documents",
+   "label": "Documents",
+   "description": "Analyser, résumer un document ou y chercher une information.",
+   "date_arena": "2026-11-30",
+   "nb_modeles": 48,
    "modeles": [
     {
      "rang": 1,
-     "nom": "Gemini 4 Carbon",
-     "reglage": "Gemini 4 Carbon (High)",
-     "labo": "google",
-     "score": 1563,
-     "marge": 19,
-     "votes": 1059,
+     "nom": "Claude Fable 5.1",
+     "reglage": "Claude Fable 5.1 (Max)",
+     "labo": "anthropic",
+     "score": 1514,
+     "marge": 15,
+     "votes": 1443,
      "licence": "Proprietary"
     },
     {
      "rang": 2,
-     "nom": "Gemini 4 Neon",
-     "reglage": "Gemini 4 Neon (High)",
-     "labo": "google",
-     "score": 1555,
-     "marge": 17,
-     "votes": 1320,
+     "nom": "GPT-5.5",
+     "reglage": "GPT-5.5 (High)",
+     "labo": "openai",
+     "score": 1485,
+     "marge": 5,
+     "votes": 27210,
      "licence": "Proprietary"
     },
     {
      "rang": 3,
-     "nom": "Claude Opus 5.5",
-     "reglage": "Claude Opus 5.5 (High)",
-     "labo": "anthropic",
-     "score": 1543,
-     "marge": 10,
-     "votes": 4152,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 4,
-     "nom": "Gemini 4 Argon",
-     "reglage": "Gemini 4 Argon (High)",
+     "nom": "Gemini 3.8 Flash",
+     "reglage": "Gemini 3.8 Flash (High)",
      "labo": "google",
-     "score": 1540,
-     "marge": 8,
-     "votes": 6727,
+     "score": 1484,
+     "marge": 7,
+     "votes": 9219,
      "licence": "Proprietary"
-    },
-    {
-     "rang": 5,
-     "nom": "MiMo-V2.6-Pro",
-     "reglage": "",
-     "labo": "xiaomi",
-     "score": 1535,
-     "marge": 18,
-     "votes": 1087,
-     "licence": "MIT"
     }
    ]
   },
   {
    "id": "recherche",
-   "label": "Recherche web",
-   "description": "Répondre en cherchant sur internet, avec des sources.",
+   "groupe": "recherche",
+   "label": "Recherche",
+   "description": "Chercher sur internet et faire de la veille, avec des sources.",
    "date_arena": "2026-11-19",
+   "nb_modeles": 45,
    "modeles": [
     {
      "rang": 1,
@@ -273,84 +363,6 @@
      "score": 1256,
      "marge": 6,
      "votes": 68265,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 4,
-     "nom": "Claude Opus 4.6",
-     "reglage": "Claude Opus 4.6 (Search)",
-     "labo": "anthropic",
-     "score": 1252,
-     "marge": 5,
-     "votes": 165940,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 5,
-     "nom": "GPT-5.5",
-     "reglage": "GPT-5.5 (Search)",
-     "labo": "openai",
-     "score": 1246,
-     "marge": 5,
-     "votes": 127296,
-     "licence": "Proprietary"
-    }
-   ]
-  },
-  {
-   "id": "documents",
-   "label": "Documents",
-   "description": "Lire et analyser des PDF et des fichiers (rapports, études).",
-   "date_arena": "2026-11-30",
-   "modeles": [
-    {
-     "rang": 1,
-     "nom": "Claude Fable 5.1",
-     "reglage": "Claude Fable 5.1 (Max)",
-     "labo": "anthropic",
-     "score": 1514,
-     "marge": 15,
-     "votes": 1443,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 2,
-     "nom": "Claude Opus 5",
-     "reglage": "Claude Opus 5 (High)",
-     "labo": "anthropic",
-     "score": 1509,
-     "marge": 6,
-     "votes": 16105,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 3,
-     "nom": "Claude Opus 4.6",
-     "reglage": "Claude Opus 4.6 (High)",
-     "labo": "anthropic",
-     "score": 1507,
-     "marge": 6,
-     "votes": 29352,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 4,
-     "nom": "Claude Fable 5",
-     "reglage": "Claude Fable 5 (High)",
-     "labo": "anthropic",
-     "score": 1496,
-     "marge": 7,
-     "votes": 12299,
-     "licence": "Proprietary"
-    },
-    {
-     "rang": 5,
-     "nom": "Claude Opus 4.7",
-     "reglage": "Claude Opus 4.7 (High)",
-     "labo": "anthropic",
-     "score": 1495,
-     "marge": 7,
-     "votes": 23250,
      "licence": "Proprietary"
     }
    ]

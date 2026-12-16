@@ -266,6 +266,11 @@
   "microsoft-ai": "Microsoft",
   "bfl": "Black Forest Labs",
   "xai": "xAI",
-  "bytedance": "ByteDance"
+  "bytedance": "ByteDance",
+  "amazon": "Amazon",
+  "meta": "Meta",
+  "minimax": "MiniMax",
+  "reve": "Reve",
+  "kling": "Kling (Kuaishou)"
  }
 }

@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16",
+ "maj": "2026-12-17",
  "source": {
   "nom": "Arena (LMArena)",
   "licence": "CC BY 4.0",
@@ -52,17 +52,17 @@
    "groupe": "images",
    "label": "Créer une image",
    "description": "Créer une image à partir d'un texte : visuels, produits, illustrations.",
-   "date_arena": "2026-12-08",
-   "nb_modeles": 89,
+   "date_arena": "2026-12-16",
+   "nb_modeles": 90,
    "modeles": [
     {
      "rang": 1,
      "nom": "GPT-Image-2.5 Sunburst",
      "reglage": "",
      "labo": "openai",
-     "score": 1429,
+     "score": 1428,
      "marge": 4,
-     "votes": 92974,
+     "votes": 106442,
      "licence": "Proprietary"
     },
     {
@@ -70,19 +70,19 @@
      "nom": "MAI-Image-2.7",
      "reglage": "",
      "labo": "microsoft-ai",
-     "score": 1377,
-     "marge": 10,
-     "votes": 4680,
+     "score": 1378,
+     "marge": 9,
+     "votes": 6846,
      "licence": "Proprietary"
     },
     {
      "rang": 3,
-     "nom": "Gemini Nano Banana 3",
+     "nom": "Muse Image 2",
      "reglage": "",
-     "labo": "google",
-     "score": 1356,
-     "marge": 13,
-     "votes": 2341,
+     "labo": "meta",
+     "score": 1368,
+     "marge": 8,
+     "votes": 7059,
      "licence": "Proprietary"
     }
    ]
@@ -92,8 +92,8 @@
    "groupe": "images",
    "label": "Retouche d'image",
    "description": "Modifier une image existante à partir d'une consigne.",
-   "date_arena": "2026-12-08",
-   "nb_modeles": 66,
+   "date_arena": "2026-12-16",
+   "nb_modeles": 67,
    "modeles": [
     {
      "rang": 1,
@@ -102,27 +102,27 @@
      "labo": "openai",
      "score": 1518,
      "marge": 4,
-     "votes": 193821,
+     "votes": 211894,
      "licence": "Proprietary"
     },
     {
      "rang": 2,
-     "nom": "Gemini Nano Banana 3",
+     "nom": "MAI-Image-2.7",
      "reglage": "",
-     "labo": "google",
-     "score": 1480,
-     "marge": 10,
-     "votes": 3471,
+     "labo": "microsoft-ai",
+     "score": 1475,
+     "marge": 6,
+     "votes": 37877,
      "licence": "Proprietary"
     },
     {
      "rang": 3,
-     "nom": "MAI-Image-2.7",
+     "nom": "Gemini Nano Banana 3",
      "reglage": "",
-     "labo": "microsoft-ai",
-     "score": 1474,
-     "marge": 6,
-     "votes": 29775,
+     "labo": "google",
+     "score": 1471,
+     "marge": 7,
+     "votes": 23013,
      "licence": "Proprietary"
     }
    ]
@@ -132,37 +132,37 @@
    "groupe": "video",
    "label": "Depuis un texte",
    "description": "Créer une courte vidéo à partir d'un texte.",
-   "date_arena": "2026-11-30",
-   "nb_modeles": 51,
+   "date_arena": "2026-12-16",
+   "nb_modeles": 52,
    "modeles": [
     {
      "rang": 1,
-     "nom": "Gemini Omni 1.2 Flash",
+     "nom": "Muse Video 2",
      "reglage": "",
-     "labo": "google",
-     "score": 1541,
-     "marge": 8,
-     "votes": 32626,
+     "labo": "meta",
+     "score": 1595,
+     "marge": 32,
+     "votes": 1285,
      "licence": "Proprietary"
     },
     {
      "rang": 2,
-     "nom": "Kling 4.0",
-     "reglage": "kling-4.0-20261103",
-     "labo": "kling",
-     "score": 1505,
-     "marge": 16,
-     "votes": 1366,
+     "nom": "Gemini Omni 1.2 Flash",
+     "reglage": "",
+     "labo": "google",
+     "score": 1539,
+     "marge": 9,
+     "votes": 57301,
      "licence": "Proprietary"
     },
     {
      "rang": 3,
-     "nom": "Grok Imagine Video 1.5",
-     "reglage": "",
-     "labo": "xai",
-     "score": 1487,
-     "marge": 19,
-     "votes": 1248,
+     "nom": "Kling 4.0",
+     "reglage": "kling-4.0-20261103",
+     "labo": "kling",
+     "score": 1507,
+     "marge": 16,
+     "votes": 1353,
      "licence": "Proprietary"
     }
    ]
@@ -172,38 +172,38 @@
    "groupe": "video",
    "label": "Animer une image",
    "description": "Transformer une image fixe en vidéo.",
-   "date_arena": "2026-11-30",
-   "nb_modeles": 51,
+   "date_arena": "2026-12-16",
+   "nb_modeles": 52,
    "modeles": [
     {
      "rang": 1,
-     "nom": "Gemini Omni 1.2 Flash",
+     "nom": "Muse Video 2",
      "reglage": "",
-     "labo": "google",
-     "score": 1510,
-     "marge": 6,
-     "votes": 69629,
+     "labo": "meta",
+     "score": 1580,
+     "marge": 18,
+     "votes": 2245,
      "licence": "Proprietary"
     },
     {
      "rang": 2,
-     "nom": "Kling 4.0",
-     "reglage": "kling-4.0-20261103",
-     "labo": "kling",
-     "score": 1498,
-     "marge": 20,
-     "votes": 1380,
+     "nom": "Gemini Omni 1.2 Flash",
+     "reglage": "",
+     "labo": "google",
+     "score": 1508,
+     "marge": 9,
+     "votes": 129827,
      "licence": "Proprietary"
     },
     {
      "rang": 3,
-     "nom": "MiniMax H3",
-     "reglage": "",
-     "labo": "minimax",
-     "score": 1495,
-     "marge": 5,
-     "votes": 152480,
-     "licence": "minimax-h3-community-license-agreement"
+     "nom": "Kling 4.0",
+     "reglage": "kling-4.0-20261103",
+     "labo": "kling",
+     "score": 1497,
+     "marge": 19,
+     "votes": 1376,
+     "licence": "Proprietary"
     }
    ]
   },
@@ -212,8 +212,8 @@
    "groupe": "video",
    "label": "Montage vidéo",
    "description": "Modifier une vidéo existante à partir d'une consigne.",
-   "date_arena": "2026-11-10",
-   "nb_modeles": 12,
+   "date_arena": "2026-12-16",
+   "nb_modeles": 13,
    "modeles": [
     {
      "rang": 1,
@@ -222,7 +222,7 @@
      "labo": "alibaba",
      "score": 1424,
      "marge": 14,
-     "votes": 2062,
+     "votes": 2057,
      "licence": "Proprietary"
     },
     {
@@ -230,9 +230,9 @@
      "nom": "Dreamina Seedance 2.5",
      "reglage": "Dreamina Seedance 2.5 (720p)",
      "labo": "bytedance",
-     "score": 1419,
-     "marge": 12,
-     "votes": 5227,
+     "score": 1413,
+     "marge": 11,
+     "votes": 8154,
      "licence": "Proprietary"
     },
     {
@@ -240,9 +240,9 @@
      "nom": "Gemini Omni 1.2 Flash",
      "reglage": "",
      "labo": "google",
-     "score": 1396,
-     "marge": 16,
-     "votes": 1167,
+     "score": 1391,
+     "marge": 12,
+     "votes": 4946,
      "licence": "Proprietary"
     }
    ]

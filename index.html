@@ -677,6 +677,46 @@ h2[tabindex="-1"]:focus{outline:none}
   .ucp .useg{gap:5px;margin-top:10px}
   .ucp .useg button{min-height:40px;padding:0 10px;font-size:12.5px}
 }
+
+/* ---------- v25.3 : finitions sur tous les appareils ---------- */
+/* Titres de blocs (H2) plus visibles, même place dans tous les blocs : titre à gauche, « Comment c'est fait ? » à droite sur la même ligne, précisions dessous */
+h2,.aussi h2{font-size:22px;line-height:1.2}
+@media (min-width:600px){h2,.aussi h2{font-size:24px}}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 16px}
+.ph>h2{grid-column:1;grid-row:1}
+.ph>.howto{grid-column:2;grid-row:1;margin-block:-8px;white-space:nowrap}
+.ph>:not(h2):not(.howto){grid-column:1/-1}
+.ph>.count,.ph>.sort-hint{font-size:13.5px}
+@media (min-width:1000px){.card{padding:18px 22px}details.about>summary{padding:18px 22px}.guide{padding:16px 22px 22px}}
+@media (min-width:601px) and (max-width:999px){details.about>summary{padding:20px}}
+@media (max-width:600px){details.about>summary{padding:16px}.guide{padding:16px}}
+details.about>summary{min-height:0;align-items:flex-start}
+details.about>summary .chev{margin-top:2px}
+/* Téléphone : titre sur toute la largeur, puis la précision à gauche et « Comment c'est fait ? » à droite (un titre long ne s'étire plus sur 4 lignes) */
+@media (max-width:599px){
+  .ph{grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+  .ph>h2{grid-column:1/-1}
+  .ph>.howto{grid-column:2;grid-row:2;margin-block:-6px -10px;font-size:13.5px}
+  .ph>.count,.ph>.note{grid-column:1;grid-row:2;align-self:center}
+  .ph>:not(h2):not(.howto):not(.count):not(.note){grid-column:1/-1;grid-row:auto}
+}
+/* Chiffres clés : la flèche sur la ligne du titre, sans ligne perdue */
+.kpi[data-kf] .label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:0}
+.kpi[data-kf] .label .fl{position:static;flex:none;font-size:15px;line-height:1;color:var(--fond);font-weight:700;letter-spacing:0}
+@media (min-width:1000px){.hero .kpi{align-content:center;row-gap:6px}}
+/* Filtres du graphique : Vue, Découpage, Années et Pays sur une ligne (tablette, ordinateur) ; Années et Pays côte à côte sur téléphone */
+.controls .field.cf{flex:1 1 120px;min-width:120px;max-width:240px}
+.controls .cf select,.controls .cf .ms-btn{width:100%;padding-left:10px;padding-right:28px;background-position:right 9px center}
+@media (min-width:600px){.controls{gap:10px}.controls .seg button{padding-inline:9px;font-size:13.5px}}
+@media (min-width:600px) and (max-width:1099px){.controls .seg button{padding-inline:8px}.controls .cf .ms-btn{padding-left:9px}}
+@media (max-width:599px){.controls .field.cf{flex:1 1 0;min-width:0;max-width:none}}
+/* Graphique dans le temps : hauteur verrouillée, défilement vertical avec barre visible si nécessaire */
+.swipe{display:block}
+#chart.fixe{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--fond) rgba(11,21,36,.35);border-radius:6px}
+#chart.fixe::-webkit-scrollbar{width:8px}
+#chart.fixe::-webkit-scrollbar-track{background:rgba(11,21,36,.35);border-radius:4px}
+#chart.fixe::-webkit-scrollbar-thumb{background:var(--fond);border-radius:4px}
+#chart-sec .legend{margin-top:-4px}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
@@ -706,10 +746,10 @@ h2[tabindex="-1"]:focus{outline:none}
     </div>
     <div class="hero-side">
       <section class="kpis" aria-label="Chiffres clés">
-        <div class="card kpi" data-kf="tout" role="link" tabindex="0"><span class="label">Modèles suivis</span><span class="fl" aria-hidden="true">→</span><span class="v" id="k-total">–</span><span class="d" id="k-total-d"></span></div>
-        <div class="card kpi" data-kf="annee" role="link" tabindex="0"><span class="label" id="k-year-l">Sorties de l'année</span><span class="fl" aria-hidden="true">→</span><span class="v" id="k-year">–</span><span class="d" id="k-year-d"></span></div>
-        <div class="card kpi" data-kf="open" role="link" tabindex="0"><span class="label">Sorties open source</span><span class="fl" aria-hidden="true">→</span><span class="v" id="k-open">–</span><span class="d" id="k-open-d"></span></div>
-        <div class="card kpi" data-kf="europe" role="link" tabindex="0"><span class="label">Modèles sortis en Europe</span><span class="fl" aria-hidden="true">→</span><span class="v" id="k-eu">–</span><span class="d" id="k-eu-d"></span></div>
+        <div class="card kpi" data-kf="tout" role="link" tabindex="0"><span class="label"><span>Modèles suivis</span><span class="fl" aria-hidden="true">→</span></span><span class="v" id="k-total">–</span><span class="d" id="k-total-d"></span></div>
+        <div class="card kpi" data-kf="annee" role="link" tabindex="0"><span class="label"><span id="k-year-l">Sorties de l'année</span><span class="fl" aria-hidden="true">→</span></span><span class="v" id="k-year">–</span><span class="d" id="k-year-d"></span></div>
+        <div class="card kpi" data-kf="open" role="link" tabindex="0"><span class="label"><span>Sorties open source</span><span class="fl" aria-hidden="true">→</span></span><span class="v" id="k-open">–</span><span class="d" id="k-open-d"></span></div>
+        <div class="card kpi" data-kf="europe" role="link" tabindex="0"><span class="label"><span>Modèles sortis en Europe</span><span class="fl" aria-hidden="true">→</span></span><span class="v" id="k-eu">–</span><span class="d" id="k-eu-d"></span></div>
       </section>
     </div>
   </header>
@@ -717,7 +757,6 @@ h2[tabindex="-1"]:focus{outline:none}
   <div class="dash">
   <section class="card" id="chart-sec" data-vue="accueil" aria-labelledby="chart-title">
     <div class="ph"><h2 id="chart-title">Rythme des sorties</h2>
-      <div class="legend" id="legend"><span><i style="background:var(--us)"></i>États-Unis</span><span><i style="background:var(--cn)"></i>Chine</span><span><i style="background:var(--eu)"></i>Europe</span><span><i style="background:var(--other)"></i>Autres</span></div>
       <button type="button" class="howto" data-how="0" data-from="accueil">Comment c'est fait ?</button>
     </div>
     <div class="controls">
@@ -734,6 +773,7 @@ h2[tabindex="-1"]:focus{outline:none}
     <p class="note swipe" id="swipe" hidden>Faites glisser le graphique vers la gauche pour voir les périodes récentes.</p>
     <div class="chart" id="chart"></div>
     <p class="note" id="chart-note"></p>
+    <div class="legend" id="legend"><span><i style="background:var(--us)"></i>États-Unis</span><span><i style="background:var(--cn)"></i>Chine</span><span><i style="background:var(--eu)"></i>Europe</span><span><i style="background:var(--other)"></i>Autres</span></div>
   </section>
 
   <section class="card" aria-labelledby="week-title" id="week-sec" data-vue="sorties">
@@ -1086,8 +1126,9 @@ function bindChart(){
   const hl=c=>{const p=$("chart").querySelector(".pie");if(!p)return;p.classList.toggle("hl",c!=null);p.querySelectorAll("path").forEach(x=>x.classList.toggle("on",x.dataset.c===c))};
   $("chart").addEventListener("mouseover",e=>{const t=e.target.closest("[data-c]");hl(t?t.dataset.c:null)});
   $("chart").addEventListener("mouseleave",()=>hl(null));
-  let lastW=0,t;
-  addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{const w=$("chart").clientWidth;if(w&&w!==lastW){lastW=w;if(DATA.length)chart()}},150)});
+  let lastW=0,lastH=0,t;
+  addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{const w=$("chart").clientWidth,h=SVH();if(w&&(w!==lastW||h!==lastH)){lastW=w;lastH=h;if(DATA.length)chart()}},150)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(DATA.length)chart()});
 }
 function fillChart(){chartFacets()}
 // v25.2 : les listes du graphique ne proposent que des choix qui donnent au moins une sortie (ex. : pas d'Inde en 1987).
@@ -1112,14 +1153,27 @@ function chartFacets(){
   }
 }
 const chartW=()=>Math.max(280,$("chart").clientWidth||900);
-function chart(){chartFacets();$("legend").hidden=cs.view!=="time";cs.view==="time"?chartTime():chartCountry()}
-// v25.2 : barres horizontales, période la plus récente en haut, sans défilement de côté.
+function chart(){chartFacets();$("legend").hidden=cs.view!=="time";if(cs.view!=="time"){const el=$("chart");el.style.height="";el.classList.remove("fixe");$("swipe").hidden=true}cs.view==="time"?chartTime():chartCountry()}
+// v25.3 : barres horizontales, années de la plus récente à la plus ancienne, périodes dans l'ordre (T1 à T4) dans chaque année.
+// Hauteur du bloc verrouillée (un écran) : le graphique remplit la place restante et défile verticalement s'il ne tient pas.
+const SVH=(()=>{const d=document.createElement("div");d.style.cssText="position:fixed;top:0;height:100svh;width:0;visibility:hidden;pointer-events:none";document.documentElement.appendChild(d);return()=>d.offsetHeight||innerHeight})();
+function hautCarte(){
+  const nav=$("tabnav").offsetHeight||0,ph=innerWidth<600,ord=innerWidth>=1100;
+  let h=SVH()-nav-(ph?24:ord?28:32);
+  if(ord){const w=$("week-sec"),cs=getComputedStyle(w),kids=[...w.children].filter(e=>e.offsetParent!==null);
+    const nat=kids.reduce((a,e)=>a+e.offsetHeight,0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.rowGap||0)*Math.max(0,kids.length-1);
+    h=Math.max(h,nat)}
+  return Math.max(ph?460:520,Math.min(h,980))}
+function placeGraph(){
+  const sec=$("chart-sec"),el=$("chart"),cs=getComputedStyle(sec),kids=[...sec.children].filter(e=>e!==el&&e.offsetParent!==null);
+  const autres=kids.reduce((a,e)=>a+e.offsetHeight,0)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.rowGap||0)*kids.length;
+  return Math.max(200,Math.floor(hautCarte()-autres))}
 function chartTime(){
   const ey=+UPDATED.slice(0,4),em=+UPDATED.slice(5,7);
   const years=msCtYears.all()?YEARS.filter(y=>y>=CHART_DEBUT).map(Number):[...msCtYears.vals].map(Number).sort((a,b)=>a-b);
   const ctySet=msCtCountries.all()?null:msCtCountries.vals;
   const keys=[];
-  years.forEach(y=>{
+  [...years].reverse().forEach(y=>{
     if(cs.gran==="y")keys.push(""+y);
     else if(cs.gran==="s"){for(let s=1;s<=2;s++){if(y===ey&&s>(em<=6?1:2))break;keys.push(y+"-S"+s)}}
     else for(let q=1;q<=4;q++){if(y===ey&&q>qOf(UPDATED))break;keys.push(y+"-T"+q)}});
@@ -1129,26 +1183,35 @@ function chartTime(){
   DATA.forEach(r=>{const b=B[key(r[2])];if(!b)return;const c=ctyOf(r)[0];
     if(ctySet&&!ctySet.has(c))return;
     b[groupOf(c)]++;n++});
-  keys.reverse();
+  const unit={y:"année",s:"semestre",q:"trimestre"}[cs.gran];
+  $("chart-note").textContent=cs.gran==="y"
+    ?`Une barre par année, la plus récente en haut (encore en cours), couleur selon le pays du fournisseur. ${n.toLocaleString("fr-FR")} modèles affichés.`
+    :`Une barre par ${unit}, rangée par année (la plus récente en haut, encore en cours), couleur selon le pays du fournisseur. ${n.toLocaleString("fr-FR")} modèles affichés.`;
+  const el=$("chart");el.innerHTML="";el.style.height="";el.classList.add("fixe");$("swipe").hidden=true;
   const tot=k=>Object.values(B[k]).reduce((a,b)=>a+b,0);
   const max=Math.max(1,...keys.map(tot));
-  const cw=chartW(),narrow=cw<520,rowH=narrow?24:22,bh=narrow?15:14,Ly=cs.gran==="y"?0:(narrow?40:46),Lp=cs.gran==="y"?(narrow?42:48):30,L=Ly+Lp+8,R=34,T=4,Bm=22;
-  const step=max>200?50:max>80?20:max>40?10:max>16?5:max>6?2:1,top=Math.ceil(max/step)*step;
-  const H=T+keys.length*rowH+Bm,pw=cw-L-R;
-  let s=`<svg width="${cw}" height="${H}" viewBox="0 0 ${cw} ${H}" role="img" aria-label="Nombre de sorties par période, de la plus récente à la plus ancienne">`;
-  const nt=Math.min(top/step,narrow?4:8),st=top/nt;
-  for(let i=0;i<=nt;i++){const v=Math.round(i*st),x=L+v/top*pw;s+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${T+keys.length*rowH}" stroke="var(--c-line)"/><text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${v}</text>`}
-  keys.forEach((k,i)=>{const y0=T+i*rowH,yb=y0+(rowH-bh)/2,yt=y0+rowH/2+4;
+  const cw=chartW(),narrow=cw<520,minRow=narrow?24:22,Ly=cs.gran==="y"?0:(narrow?40:46),Lp=cs.gran==="y"?(narrow?42:48):30,L=Ly+Lp+8,R=34,T=4,Bm=22;
+  let dispo=placeGraph();
+  const besoin=n0=>T+n0*minRow+Bm;
+  if(besoin(keys.length)>dispo){$("swipe").textContent="Faites défiler le graphique vers le bas pour voir les années plus anciennes.";$("swipe").hidden=false;dispo=placeGraph()}
+  const rowH=Math.max(minRow,Math.min(160,(dispo-T-Bm)/Math.max(1,keys.length))),bh=Math.max(narrow?15:14,Math.min(52,Math.round(rowH*.55)));
+  // Graduations rondes (1, 2, 5, 10, 20, 25, 50…) : au plus 4 sur téléphone, 8 ailleurs
+  const NICE=[1,2,5,10,20,25,50,100,200,250,500,1000],maxT=narrow?4:8;let st=NICE.find(v=>Math.ceil(max/v)<=maxT)||1000;
+  const top=Math.ceil(max/st)*st,nt=top/st;
+  const H=Math.round(T+keys.length*rowH+Bm),pw=cw-L-R;
+  let s=`<svg width="${cw}" height="${H}" viewBox="0 0 ${cw} ${H}" role="img" aria-label="Nombre de sorties par période : années de la plus récente à la plus ancienne, périodes dans l'ordre à l'intérieur de chaque année">`;
+  for(let i=0;i<=nt;i++){const v=i*st,x=L+v/top*pw;s+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${(T+keys.length*rowH).toFixed(1)}" stroke="var(--c-line)"/><text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${v}</text>`}
+  const vs=bh>=22?5:4;
+  keys.forEach((k,i)=>{const y0=T+i*rowH,yb=y0+(rowH-bh)/2,yt=y0+rowH/2+vs;
     const yr=k.slice(0,4),per=cs.gran==="y"?yr:k.slice(5),firstOfYear=i===0||keys[i-1].slice(0,4)!==yr;
-    if(cs.gran!=="y"&&firstOfYear){s+=`<text class="yr" x="0" y="${yt}">${yr}</text>`;if(i>0)s+=`<line x1="0" x2="${cw-R}" y1="${y0}" y2="${y0}" stroke="var(--c-line)"/>`}
-    s+=`<text x="${Ly+Lp}" y="${yt}" text-anchor="end">${per}</text>`;
-    let x=L;const label=cs.gran==="y"?yr:per.replace("T","T")+" "+yr;
-    ["us","cn","eu","other"].forEach(g=>{const c=B[k][g];if(!c)return;const w=c/top*pw;s+=`<rect x="${x.toFixed(1)}" y="${yb}" width="${w.toFixed(1)}" height="${bh}" fill="var(${GROUP_COLOR[g]})" stroke="var(--carte)" stroke-width="1"><title>${label} · ${GROUP_NAME[g]} : ${c} sortie${c>1?"s":""}</title></rect>`;x+=w});
-    s+=`<text class="v" x="${(x+5).toFixed(1)}" y="${yt}">${tot(k)}</text>`});
+    if(cs.gran!=="y"&&firstOfYear){let j=i;while(j+1<keys.length&&keys[j+1].slice(0,4)===yr)j++;
+      s+=`<text class="yr" x="0" y="${(T+(i+j+1)/2*rowH+4).toFixed(1)}">${yr}</text>`;if(i>0)s+=`<line x1="0" x2="${cw-R}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--c-line)"/>`}
+    s+=`<text x="${Ly+Lp}" y="${yt.toFixed(1)}" text-anchor="end"${cs.gran==="y"?' class="yr"':""}>${per}</text>`;
+    let x=L;const label=cs.gran==="y"?yr:per+" "+yr;
+    ["us","cn","eu","other"].forEach(g=>{const c=B[k][g];if(!c)return;const w=c/top*pw;s+=`<rect x="${x.toFixed(1)}" y="${yb.toFixed(1)}" width="${w.toFixed(1)}" height="${bh}" fill="var(${GROUP_COLOR[g]})" stroke="var(--carte)" stroke-width="1"><title>${label} · ${GROUP_NAME[g]} : ${c} sortie${c>1?"s":""}</title></rect>`;x+=w});
+    s+=`<text class="v" x="${(x+5).toFixed(1)}" y="${yt.toFixed(1)}">${tot(k)}</text>`});
   s+="</svg>";
-  const el=$("chart");el.innerHTML=s;$("swipe").hidden=true;
-  const unit={y:"année",s:"semestre",q:"trimestre"}[cs.gran];
-  $("chart-note").textContent=`Une barre par ${unit}, la plus récente en haut (encore en cours), couleur selon le pays du fournisseur. ${n.toLocaleString("fr-FR")} modèles affichés.`;
+  el.style.height=dispo+"px";el.innerHTML=s;el.scrollTop=0;
 }
 // v25.2 : diagramme circulaire, tous les pays listés, regroupés comme les couleurs (États-Unis, Chine, Europe, autres).
 function chartCountry(){
@@ -1305,17 +1368,34 @@ const NAV=(()=>{
     $("totop").hidden=scrollY<700||(N.vues()&&N.vue!=="catalogue")}
   function go(v,{push=true,defiler=true}={}){
     if(v!=="methode"){btnR.remove();cards.forEach(c=>c.classList.remove("cible"))}
-    N.vue=v;appliquer();
+    N.vue=v;N.clic=v;appliquer();if(v==="accueil"&&N.vues()&&DATA.length)chart();
     if(push){const u=new URL(location.href);v==="accueil"?u.searchParams.delete("vue"):u.searchParams.set("vue",v);if(u.href!==location.href)history.pushState(null,"",u)}
     if(!defiler)return;
     if(N.vues()){scrollTo(0,0);const t=$(TITRE[v]);if(t)t.focus({preventScroll:true})}
-    else if(v==="accueil")scrollTo({top:0,behavior:doux()});
-    else $(CIBLE[v]).scrollIntoView({behavior:doux()})}
+    else{verrou();if(v==="accueil")scrollTo({top:0,behavior:doux()});else $(CIBLE[v]).scrollIntoView({behavior:doux()})}}
+  // v25.3 : sur ordinateur (une seule page), l'onglet du menu suit le défilement, comme si on cliquait dessus.
+  // Pendant un défilement lancé par un clic, l'onglet cliqué reste allumé jusqu'à l'arrivée.
+  let verrouJ=0,verrouT;
+  function verrou(){verrouJ=1;clearTimeout(verrouT);verrouT=setTimeout(()=>{verrouJ=0;suivre()},1200)}
+  if("onscrollend" in window)addEventListener("scrollend",()=>{if(verrouJ){clearTimeout(verrouT);verrouJ=0;suivre()}});
+  function marquer(v){if(v===N.vue)return;N.vue=v;
+    document.querySelectorAll("#tabnav [data-go]").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+    const u=new URL(location.href);v==="accueil"?u.searchParams.delete("vue"):u.searchParams.set("vue",v);if(u.href!==location.href)history.replaceState(history.state,"",u)}
+  function suivre(){
+    if(N.vues()||verrouJ)return;
+    const ligne=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh"))||0)+80;
+    let v="accueil";
+    [["usages","usage-sec"],["catalogue","cat-sec"],["methode","methode"]].forEach(([k,id])=>{const e=$(id);if(e&&!e.hidden&&e.getBoundingClientRect().top<=ligne)v=k});
+    if(meth.open&&scrollY+innerHeight>=document.documentElement.scrollHeight-4&&meth.getBoundingClientRect().top<innerHeight)v="methode";
+    if(v==="accueil"&&N.clic==="sorties"){const r=$("week-sec").getBoundingClientRect();if(r.top<=ligne&&r.bottom>ligne)v="sorties"}
+    if(v!=="accueil"&&v!=="sorties")N.clic=null;
+    marquer(v)}
+  let spyR=0;addEventListener("scroll",()=>{if(!spyR)spyR=requestAnimationFrame(()=>{spyR=0;suivre()})},{passive:true});
   function versMethode(i,from){
     N.retour={v:from,y:scrollY,pousse:N.vue!=="methode"};go("methode",{defiler:false});
     cards.forEach(c=>c.classList.remove("cible"));const c=cards[i];c.classList.add("cible");
     btnR.innerHTML='<span aria-hidden="true">←</span> Retour '+RET[from];c.prepend(btnR);
-    c.scrollIntoView({block:"start"});btnR.focus({preventScroll:true})}
+    verrou();c.scrollIntoView({block:"start"});btnR.focus({preventScroll:true})}
   btnR.addEventListener("click",()=>{const r=N.retour||{v:"accueil",y:0};if(lireVue()==="methode"&&r.pousse){N.y=r.y;history.back()}else{go(r.v,{defiler:false});scrollTo(0,r.y)}});
   function filtreKpi(f){
     Object.assign(state,{q:"",country:"",org:"",acc:"",mod:""});$("q").value="";["f-country","f-org","f-acc"].forEach(i=>$(i).value="");msPeriod.reset();setPressed($("mods"),"m","");
@@ -1348,7 +1428,7 @@ const NAV=(()=>{
   return N})();
 
 bindCatalogue();bindChart();
-$("cftog").addEventListener("click",e=>{const o=e.currentTarget.closest(".controls").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)});
+$("cftog").addEventListener("click",e=>{const o=e.currentTarget.closest(".controls").classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o);if(DATA.length)chart()});
 
 addEventListener("hashchange",()=>{if(location.hash==="#methode")$("methode").open=true});
 const totop=$("totop");

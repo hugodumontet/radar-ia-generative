@@ -1,0 +1,51 @@
+{
+ "publication": "2026-12-18",
+ "debut": "2026-12-11",
+ "fin": "2026-12-17",
+ "retenus": [
+  "Lyria 4",
+  "Gemini Titanium",
+  "Gemini Live 1",
+  "Gemini Live Duplex 1"
+ ],
+ "ecartes": [
+  {
+   "titre": "GPT-6.3 Astra (OpenAI), Mistral 5 Flash Preview et Mistral 5 Nano Preview (Mistral AI)",
+   "source": "Epoch AI / WebSearch",
+   "raison": "déjà chez Epoch (11/12 et 17/12/2026), pas besoin de les ajouter à sorties.json"
+  },
+  {
+   "titre": "Gemini Decision 2 (Google)",
+   "source": "WebSearch",
+   "raison": "modèle de décision qui ne rend que des scores de probabilité, hors critères"
+  },
+  {
+   "titre": "DeepSeek V4.1 Flash 1214",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "aucune annonce officielle trouvée ; au mieux une mise à jour d'un modèle déjà sorti"
+  },
+  {
+   "titre": "Grok 1.6T (xAI/SpaceX)",
+   "source": "WebSearch (agrégateurs)",
+   "raison": "dépôt réglementaire, pas d'annonce officielle de sortie"
+  },
+  {
+   "titre": "Autres éléments (opération de recrutement frauduleuse démantelée, principes sur les évaluateurs indépendants, standard matériel avec Arm)",
+   "source": "Anthropic",
+   "raison": "pas des sorties de modèle"
+  }
+ ],
+ "sources_en_panne": [
+  "OpenAI (openai.com)",
+  "Google DeepMind (deepmind.google)",
+  "Google blog IA (blog.google)",
+  "Mistral AI (mistral.ai)",
+  "ElevenLabs (elevenlabs.io)",
+  "Hugging Face (huggingface.co)",
+  "TechCrunch (techcrunch.com)",
+  "Ars Technica (arstechnica.com)",
+  "The Decoder (the-decoder.com)",
+  "OpenRouter (openrouter.ai)",
+  "models.dev"
+ ]
+}

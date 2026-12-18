@@ -30,6 +30,11 @@
    "publication": "2026-11-06",
    "debut": "2026-10-30",
    "fin": "2026-11-05"
+  },
+  {
+   "publication": "2026-12-18",
+   "debut": "2026-12-11",
+   "fin": "2026-12-17"
   }
  ],
  "sorties": [
@@ -251,6 +256,50 @@
    "reperes": [],
    "publication": "2026-11-06",
    "statut": "pas_encore"
+  },
+  {
+   "nom": "Lyria 4",
+   "fournisseur": "Google DeepMind",
+   "date": "2026-12-15",
+   "modalites": "A",
+   "lien": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+   "reperes": [
+    {
+     "source": "9to5Google",
+     "lien": "https://9to5google.com/2026/12/15/lyria-4-music/"
+    }
+   ],
+   "publication": "2026-12-18"
+  },
+  {
+   "nom": "Gemini Titanium",
+   "fournisseur": "Google DeepMind",
+   "date": "2026-12-16",
+   "modalites": "TC",
+   "lien": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "reperes": [
+    {
+     "source": "9to5Google",
+     "lien": "https://9to5google.com/2026/12/16/gemini-titanium/"
+    }
+   ],
+   "publication": "2026-12-18"
+  },
+  {
+   "nom": "Gemini Live 1",
+   "fournisseur": "Google DeepMind",
+   "date": "2026-12-16",
+   "modalites": "A",
+   "lien": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "publication": "2026-12-18"
+  },
+  {
+   "nom": "Gemini Live Duplex 1",
+   "fournisseur": "Google DeepMind",
+   "date": "2026-12-16",
+   "modalites": "A",
+   "lien": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "publication": "2026-12-18"
   }
  ]
 }

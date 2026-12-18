@@ -1,4 +1,4 @@
-# Radar des modèles IA
+# Radar des modèles d'IA générative
 
 Tableau de bord des modèles d'IA générative, de l'historique (dès 1987) aux nouveaux dès leur sortie (texte, code, image, vidéo, audio, 3D, agents et robots), filtrables par pays, fournisseur, modalité, accès et période.
 

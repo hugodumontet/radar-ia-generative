@@ -24,7 +24,7 @@ En cas de doute, écarter et noter la raison : mieux vaut un bloc court et sûr 
 - `nom` : nom officiel tel que le labo l'écrit, précédé du nom du labo seulement si c'est ainsi qu'Epoch nomme ses modèles (ex. « Tencent Hy4 »).
 - `fournisseur` : nom du labo tel qu'Epoch l'écrit quand il existe déjà dans `data.json`.
 - `date` : date de la première annonce officielle (AAAA-MM-JJ).
-- `modalites` : codes du radar (T texte, C code, I image, V vidéo, A audio, D 3D, R actions : agent, robot ou véhicule, M comprend les images), seulement ce que l'annonce affirme.
+- `modalites` : codes du radar (T texte, C code, I image, V vidéo, A audio, D 3D, R actions : agent, robot ou véhicule, M comprend les images : gardé dans les données, plus affiché depuis la v25.4), seulement ce que l'annonce affirme.
 - `lien` : page officielle (jamais un article de presse).
 - `reperes` : articles de presse qui en parlent (source + lien), facultatif.
 - `publication` : date de la publication du vendredi.

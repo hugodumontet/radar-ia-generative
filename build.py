@@ -35,7 +35,9 @@ if len(sys.argv) != 10:
 # Sélection de Hugo dans le fichier complet d'Epoch (v23.1) : un modèle entre si AU MOINS un de ses
 # domaines ET AU MOINS une de ses tâches sont dans ces listes. Un champ encore vide chez Epoch ne l'écarte pas.
 DOMAINES = {"audio", "cybersecurity", "image generation", "language", "multimodal", "other", "recommendation",
-            "robotics", "search", "speech", "video", "vision"}
+            "robotics", "search", "speech", "video", "vision",
+            # v25.4 : domaines où Epoch range aussi des modèles qui produisent (preuves, véhicules autonomes).
+            "mathematics", "driving"}
 TACHES = {t.lower() for t in [
     "Action recognition", "Agentic tasks", "Agentic workflows", "Audio classification", "Audio generation",
     "Audio question answering", "Checkers", "Click-through rate prediction", "Cloud monitoring / analysis",
@@ -60,31 +62,74 @@ TACHES = {t.lower() for t in [
     # Ajoutées à la demande de Hugo (27/11/2026) : tâches génératives absentes de sa première liste.
     "Chat", "Question answering", "Visual question answering", "Character recognition (OCR)",
     "Retrieval-augmented generation"]}
+# v25.4 : tâches ajoutées à la sélection avec la règle « un contenu ou une action ».
+TACHES |= {t.lower() for t in ["Automated theorem proving", "Mathematical reasoning", "Geometry", "Self-driving car"]}
 
 def valeurs(s):
     return [x.strip().lower() for x in (s or "").split(",") if x.strip()]
 
-# v23.3 : parmi les tâches de la sélection, celles qui GÉNÈRENT un contenu (texte, code, image, vidéo, audio).
-# Un modèle doit en avoir au moins une : ceux qui ne font que classer, reconnaître, segmenter, chercher
-# ou piloter un robot sortent du radar. Un grand modèle qui sait aussi classer des images reste.
+# Règle du radar (v25.4, choix de Hugo) : un modèle entre s'il PRODUIT LUI-MÊME
+#  - un contenu : texte, code, image, vidéo, son, voix, musique ou 3D (la transcription d'un vocal compte) ;
+#  - ou une action : clic ou commande sur un ordinateur (agents), mouvement d'un robot ou d'un véhicule.
+# Restent dehors les modèles qui ne rendent qu'une étiquette, une note, une suite de nombres (embeddings)
+# ou un passage surligné. Parmi ses tâches Epoch, au moins une doit figurer ici. Un grand modèle qui sait
+# aussi classer des images reste. Les étiquettes d'Epoch ne suffisent pas toujours : voir EXCLUS et AJOUTS.
 TACHES_GEN = {t.lower() for t in [
-    "Agentic tasks", "Agentic workflows", "Audio generation", "Audio question answering",
-    "Code autocompletion", "Code edit prediction", "Code generation", "Coding", "Constrained text output",
-    "Image captioning", "Image completion", "Image editing", "Image generation", "Image super-resolution",
-    "Image-to-image", "Image-to-video", "Instruction interpretation", "Language generation",
-    "Language modeling", "Language modeling/generation", "Music generation", "Proof generation",
-    "Proof writing", "Quantitative reasoning", "Reasoning", "Speech", "Speech completion",
-    "Speech synthesis", "Speech-to-speech", "Text autocompletion", "Text summarization", "Text-to-image",
-    "Text-to-speech (TTS)", "Text-to-video", "Tool use", "Translation", "Video", "Video description",
+    # Contenus
+    "Audio generation", "Audio question answering", "Chat", "Code autocompletion", "Code edit prediction",
+    "Code generation", "Coding", "Constrained text output", "Image captioning", "Image completion", "Image editing",
+    "Image generation", "Image super-resolution", "Image-to-image", "Image-to-video", "Language generation",
+    "Language modeling", "Language modeling/generation", "Music generation", "Proof generation", "Proof writing",
+    "Automated theorem proving", "Mathematical reasoning", "Geometry", "Quantitative reasoning", "Reasoning",
+    "Question answering", "Visual question answering", "Retrieval-augmented generation", "Speech",
+    "Speech completion", "Speech synthesis", "Speech-to-speech", "Text autocompletion", "Text summarization",
+    "Text-to-image", "Text-to-speech (TTS)", "Text-to-video", "Translation", "Video", "Video description",
     "Video editing", "Video generation", "Video-to-image", "Video-to-video",
-    "Chat", "Question answering", "Visual question answering", "Retrieval-augmented generation"]}
-# L'OCR seule n'en fait pas partie : elle ne retiendrait que des lecteurs de chiffres (1955-2021) ;
-# les OCR récents (Mistral OCR, Deepseek OCR) passent par Chat ou Visual question answering.
+    # Transcription d'un vocal en texte. L'OCR seule n'y est pas : chez Epoch elle couvre surtout des lecteurs
+    # de caractères isolés (1955-2012), qui donnent une étiquette ; les OCR récents passent par d'autres tâches.
+    "Speech recognition (ASR)", "Speech-to-text", "Transcription",
+    # Actions
+    "Agentic tasks", "Agentic workflows", "Instruction interpretation", "Tool use", "System control",
+    "Robotic manipulation", "Self-driving car"]}
+# Modèles qui ne produisent rien malgré une tâche retenue (étiquettes Epoch trompeuses) : nom -> raison.
+EXCLUS = {}
+for raison, noms in {
+    "surligne la réponse dans un texte, sans l'écrire": ["The Attentive Reader", "BIDAF", "Mnemonic Reader",
+        "PhraseCond", "Reading Twice for NLU", "S-Norm", "DCN+", "MemoReader", "DensePhrases", "Fusion in Encoder",
+        "Neuro-Symbolic Concept Learner", "Differentiable neural computer"],
+    "encodeur : comprend ou étiquette le texte, n'en produit pas": ["BERT-Large", "DistilBERT", "Megatron-BERT",
+        "RoBERTa Large", "XLM-RoBERTa", "XLMR-XXL", "ALBERT", "ALBERT-xxlarge", "ELECTRA", "DeBERTa", "LUKE", "MT-DNN",
+        "ELMo", "Transformer ELMo", "Vega v2", "XY-LENTXL", "gte-modernbert", "ONE-PEACE",
+        "Deep Multitask NLP Network", "Named Entity Recognition model"],
+    "représentation des mots ou des sons, sans transcription ni contenu": ["Paragraph Vector",
+        "Character-enriched word2vec", "Hopfield Networks (2020)", "HuBERT", "data2vec (speech)", "W2v-BERT",
+        "OmniVec", "Masked Autoencoders ViT-H"],
+    "relie images et textes (CLIP) : rend des nombres, pas un contenu": ["CLIP (ViT L/14@336px)", "CLIP (ResNet-50)",
+        "MobileCLIP-B (LT)"],
+    "reconnaît une voix ou un son sans transcrire": ["LTE speaker verification system",
+        "Speaker-independent vowel classification"],
+    "méthode d'apprentissage ou estimation, pas un modèle qui agit": ["AlphaX-1", "Heuristic Reinforcement Learning", "Q-learning",
+        "Deep Deterministic Policy Gradients", "Zero-shot Monocular Scene Flow (ZeroMSF)"],
+    "embeddings ou reclassement : rend des nombres, pas un contenu": ["text-embedding-ada-002",
+        "text-embedding-3-large", "text-embedding-3-small", "Cohere Embed", "Cohere Embed 4", "Codestral Embed",
+        "Contriever", "Rerank 3.5"],
+}.items():
+    EXCLUS |= {n: raison for n in noms}
+# Garde-fou pour les futurs modèles (Epoch et models.dev) : embeddings, reclassement, filtres de modération.
+NOM_EXCLU = re.compile(r"(^|[\s(-])embed(\b|-)|embedding-|rerank|\bguard\b|moderation|safety-classifier", re.I)
+# Modèles qui produisent bien un contenu ou une action, mais rangés par Epoch hors de la sélection
+# (domaine Games ou 3D modeling, tâche vide ou trop vague). Ils doivent quand même passer la portée.
+AJOUTS = {"TrOCR", "SIMA 2", "Stable Point Aware 3D (SPAR3D)", "ProlificDreamer", "CICERO", "GameNGen", "Diamond"}
 assert TACHES_GEN <= TACHES
 
 def selection_epoch(r):
     # Un champ vide ne compte pas contre le modèle : Epoch remplit Domain et Task en retard
     # (GPT-5.2, o3-pro, sorties fraîches). Un champ rempli doit, lui, être dans la sélection.
+    nom = r.get("Model") or ""
+    if nom in EXCLUS or NOM_EXCLU.search(nom):
+        return False
+    if nom in AJOUTS:
+        return True
     d, t = valeurs(r.get("Domain")), valeurs(r.get("Task"))
     return ((not d or any(x in DOMAINES for x in d))
             and (not t or any(x in TACHES_GEN for x in t)))
@@ -94,7 +139,7 @@ A = {"API access":"api","Hosted access (no API)":"hosted","Limited access":"limi
 VARIANTE = re.compile(r"\(latest\)|-latest$|\b(19|20)\d{2}(\d{2})?\b$|\b\d{2}\.\d{2}\b|\b\d{4}$|\b\d{2}-\d{2}$|\(\d{4}-\d{2}-\d{2}\)"
                       r"|highspeed|ultraspeed|\(fast\)|custom tools", re.I)
 # models.dev seulement : filtres de modération et de classement de résultats, hors sélection de Hugo.
-NON_GEN = re.compile(r"rerank|guard|safety|moderation", re.I)
+NON_GEN = re.compile(r"rerank|guard|safety|moderation|embed", re.I)
 # models.dev ne sert qu'à la fraîcheur : il n'ajoute que les sorties à partir de cette date.
 # L'historique reste celui d'Epoch (sinon doublons d'écriture : « Claude Sonnet 3.7 » / « Claude 3.7 Sonnet »).
 MD_DEPUIS = "2026-10-01"
@@ -115,12 +160,23 @@ def load_json(p, defaut):
 
 def mod(r):
     d, t, s = r.get("Domain") or "", r.get("Task") or "", ""
-    if "Language" in d or re.search(r"language|chat|question answering|translation|summar", t, re.I): s += "T"
+    # v25.4 : R = agit (robot, véhicule, ordinateur), D = 3D. Un robot n'est « Texte » que si une tâche le dit.
+    nom = r.get("Model") or ""
+    robot = bool(re.search(r"robotic manipulation|self-driving", t, re.I))
+    agit = robot or bool(re.search(r"system control", t, re.I)) or nom == "SIMA 2"
+    texte = re.search(r"language|chat|question answering|translation|summar|theorem|mathematical reasoning|"
+                      r"geometry|proof", t, re.I)
+    # Légende, description ou transcription : du texte, sauf si le modèle produit déjà autre chose (une image…).
+    texte_seul = re.search(r"captioning|video description|speech recognition|speech-to-text|transcription", t, re.I)
+    if texte or ("Language" in d and not robot) or nom in ("CICERO", "TrOCR"): s += "T"
     if re.search(r"code|coding", t, re.I): s += "C"
-    if "Image generation" in d or re.search(r"image generation|text-to-image|image-to-image|image editing|image completion", t, re.I): s += "I"
+    if "Image generation" in d or re.search(r"image generation|text-to-image|image-to-image|image editing|image completion|super-resolution", t, re.I): s += "I"
     if re.search(r"video generation|text-to-video|image-to-video|video-to-video", t, re.I): s += "V"
     if re.search(r"Audio|Speech", d) and re.search(r"generation|synthesis|tts|text-to-speech", t, re.I): s += "A"
     if re.search(r"Vision|Multimodal", d): s += "M"
+    if re.search(r"\b3d\b", t, re.I) and not agit or nom.startswith("Genie "): s += "D"
+    if agit: s += "R"
+    if texte_seul and "T" not in s and not re.search(r"[CIVAR]", s): s = "T" + s
     return s or "T"
 
 def num(v):
